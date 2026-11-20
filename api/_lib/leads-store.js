@@ -10,7 +10,7 @@
         Redis REST (Vercel KV / Upstash), appelé en `fetch` : aucune
         dépendance npm, offre gratuite suffisante. C’est ce registre que
         « Le vestiaire » relit pour afficher la liste des contacts.
-     2. E-MAIL    (RESEND_API_KEY + LEAD_TO, défaut boxingcenter31@gmail.com)
+     2. E-MAIL    (BREVO_API_KEY + LEAD_TO, defaut boxingcenter31@gmail.com)
         Un appel HTTP, pas de SDK. Le staff reçoit le contact tout de suite.
      3. WEBHOOK   (LEAD_WEBHOOK_URL)
         Pour brancher un CRM, un Zapier, un Slack — le JSON brut est posté.
@@ -75,21 +75,23 @@ export async function listLeads(limit = 200) {
 
 /** Envoi d’e-mail au staff. Silencieux si non configuré. */
 export async function mailLead(lead) {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return false;
+  const key = String(process.env.BREVO_API_KEY || "").trim();
+  if (!key.startsWith("xkeysib-")) return false;
   const to = process.env.LEAD_TO || "boxingcenter31@gmail.com";
-  const from = process.env.LEAD_FROM || "Boxing Center Ramonville <onboarding@resend.dev>";
+  const name = process.env.BREVO_SENDER_NAME || "Boxing Center";
+  const email = process.env.BREVO_SENDER_EMAIL || "contact@boxingcenter.fr";
   const ligne = (k, v) => (v ? `<tr><td style="padding:4px 12px 4px 0"><b>${k}</b></td><td>${v}</td></tr>` : "");
-  const r = await fetch("https://api.resend.com/emails", {
+  const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    headers: { "api-key": key, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      from,
-      to: [to],
+      sender: { name, email },
+      to: [{ email: to }],
+      replyTo: { email: "boxingcenter31@gmail.com", name },
       subject: `Nouveau contact — ${lead.prenom || "visiteur"}${lead.phone ? " · " + lead.phone : ""}`,
-      html: `<p>Un visiteur a laissé ses coordonnées dans l’assistant du site Ramonville.</p>
+      htmlContent: `<p>Un visiteur a laisse ses coordonnees dans l assistant du site Ramonville.</p>
 <table style="font:14px/1.5 system-ui">
-${ligne("Prénom", lead.prenom)}${ligne("Nom", lead.nom)}${ligne("Téléphone", lead.phone)}${ligne("Email", lead.email)}${ligne("Salle", lead.salle)}${ligne("Origine", lead.event)}${ligne("Reçu le", lead.at)}
+${ligne("Prenom", lead.prenom)}${ligne("Nom", lead.nom)}${ligne("Telephone", lead.phone)}${ligne("Email", lead.email)}${ligne("Salle", lead.salle)}${ligne("Origine", lead.event)}${ligne("Recu le", lead.at)}
 </table>`,
     }),
   });
