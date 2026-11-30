@@ -8,7 +8,11 @@
       "type": "SportsActivityLocation",
       "activite": "Karting",
       "texte": "Deux pistes homologuées par la FFSA à Muret, pour rouler en famille, entre amis ou entre collègues.",
-      "adresse": { "rue": "21 rue Jean Manuel Fangio", "cp": "31600", "ville": "Muret" },
+      "adresse": {
+        "rue": "21 rue Jean Manuel Fangio",
+        "cp": "31600",
+        "ville": "Muret"
+      },
       "tel": "05 34 46 08 08",
       "site": "https://www.kartingmuret.fr/",
       "siteAffiche": "kartingmuret.fr"
@@ -20,7 +24,11 @@
       "type": "AutoDealer",
       "activite": "Véhicules de loisirs",
       "texte": "Camping-cars, caravanes, vans et fourgons aménagés, neufs ou d’occasion : la concession toulousaine d’Agest est installée à Muret.",
-      "adresse": { "rue": "4 rue de Marclan", "cp": "31600", "ville": "Muret" },
+      "adresse": {
+        "rue": "4 rue de Marclan",
+        "cp": "31600",
+        "ville": "Muret"
+      },
       "tel": "05 59 14 48 21",
       "site": "https://www.agest.com/",
       "siteAffiche": "agest.com"
@@ -32,7 +40,9 @@
       "type": "Restaurant",
       "activite": "Pizzeria",
       "texte": "Pâte maison et pizzas à partager : l’adresse de Villemur-sur-Tarn d’une enseigne qui compte plus de 80 pizzerias.",
-      "adresse": { "ville": "Villemur-sur-Tarn" },
+      "adresse": {
+        "ville": "Villemur-sur-Tarn"
+      },
       "site": "https://www.tutti-pizza.com/",
       "siteAffiche": "tutti-pizza.com"
     },
@@ -56,7 +66,11 @@
       "type": "Hotel",
       "activite": "Hôtel-restaurant",
       "texte": "Un trois-étoiles aux portes de Toulouse, avec sauna, jacuzzi et salle de sport.",
-      "adresse": { "rue": "80 route d’Espagne, 5 allées des Fresnes", "cp": "31120", "ville": "Portet-sur-Garonne" },
+      "adresse": {
+        "rue": "80 route d’Espagne, 5 allées des Fresnes",
+        "cp": "31120",
+        "ville": "Portet-sur-Garonne"
+      },
       "tel": "05 62 87 14 14",
       "site": "https://www.hotel-hotan.fr/",
       "siteAffiche": "hotel-hotan.fr"
@@ -67,8 +81,12 @@
       "nomDe": "d’O2",
       "type": "LocalBusiness",
       "activite": "Services à la personne",
-      "texte": "Ménage, repassage, garde d’enfants et aide aux seniors, par l’agence de Portet-sur-Garonne d’un réseau actif depuis 1996.",
-      "adresse": { "rue": "25 rue du Commerce", "cp": "31120", "ville": "Portet-sur-Garonne" },
+      "texte": "Ménage, repassage, garde d’enfants, accompagnement des seniors : l’agence de Portet-sur-Garonne d’un réseau actif depuis 1996.",
+      "adresse": {
+        "rue": "25 rue du Commerce",
+        "cp": "31120",
+        "ville": "Portet-sur-Garonne"
+      },
       "tel": "02 43 72 02 02",
       "site": "https://www.o2.fr/",
       "siteAffiche": "o2.fr"
