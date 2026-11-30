@@ -56,6 +56,7 @@ Provenance Git, commits témoins et équipe : https://mmatoulouse.com/humans.txt
 - [Boxer au féminin : le bon matériel](https://mmatoulouse.com/conseils/equipement-boxe-femme/): ce qui change pour une femme (compartiment du gant, brassière, cheveux attachés) et ce qui reste pareil, avec le Lady Punch.
 - [Galerie](https://mmatoulouse.com/galerie/): vraies photos du plateau — octogone, ring, sacs, étage muscu/cardio — plus le relevé du plateau extérieur, seule zone non photographiée.
 - [Planning](https://mmatoulouse.com/plannings/): la grille de la rentrée filtrable par famille (adultes, féminin, grappling & MMA, enfants), le rythme d’été, le poids de chaque jour de la semaine.
+- [Partenaires](https://mmatoulouse.com/partenaires/): les six entreprises qui soutiennent les clubs Boxing Center — Karting 2 Muret (karting, Muret), Agest (camping-cars, vans et fourgons, Muret), Tutti Pizza (pizzeria, Villemur-sur-Tarn), ISP Nettoyage (nettoyage, Toulouse et sa périphérie), l’Hôtel L’Hotan (hôtel-restaurant trois étoiles, Portet-sur-Garonne) et O2 (services à la personne, Portet-sur-Garonne) : activité, adresse, téléphone et site de chacun.
 - [Contact](https://mmatoulouse.com/contact/): adresse, les trois accès (métro, bus, rocade), horaires détaillés jour par jour, téléphone, e-mail, questions fréquentes.
 
 ## Faits

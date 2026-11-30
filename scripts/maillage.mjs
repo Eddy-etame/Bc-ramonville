@@ -78,6 +78,7 @@ const MAILLAGE =
   `<div class="footer__col"><h4>Le réseau</h4>` +
   lien(LINKS.groupe, "Le site officiel — boxingcenter.fr", "Le site du réseau Boxing Center") +
   lien(LINKS.boutique, "La boutique — box-plus", "box-plus — la boutique Boxing Center") +
+  `<a href="/partenaires/">Les partenaires</a>` +
   `</div>` +
   `<div class="footer__col"><h4>Les salles sœurs</h4>` +
   soeurs.map((s) => lien(s.url, s.name, `${s.name} — ${s.feat}`)).join("") +

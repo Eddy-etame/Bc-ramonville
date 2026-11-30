@@ -1,0 +1,77 @@
+{
+  "_source": "Les six partenaires des affiches « Merci à notre partenaire » publiées par Boxing Center (envoyées le 28/11/2026). Coordonnées relevées sur les affiches ; activités recoupées sur le site de chaque partenaire le 30/11/2026. Les phrases de présentation sont propres à ce site : aucune n’est copiée d’un autre site du réseau. Une remise adhérent s’ajoute avec la clé « remise » ; aucune n’est connue à ce jour.",
+  "partenaires": [
+    {
+      "id": "karting-2-muret",
+      "nom": "Karting 2 Muret",
+      "nomDe": "de Karting 2 Muret",
+      "type": "SportsActivityLocation",
+      "activite": "Karting",
+      "texte": "Deux pistes homologuées par la FFSA à Muret, pour rouler en famille, entre amis ou entre collègues.",
+      "adresse": { "rue": "21 rue Jean Manuel Fangio", "cp": "31600", "ville": "Muret" },
+      "tel": "05 34 46 08 08",
+      "site": "https://www.kartingmuret.fr/",
+      "siteAffiche": "kartingmuret.fr"
+    },
+    {
+      "id": "agest",
+      "nom": "Agest",
+      "nomDe": "d’Agest",
+      "type": "AutoDealer",
+      "activite": "Véhicules de loisirs",
+      "texte": "Camping-cars, caravanes, vans et fourgons aménagés, neufs ou d’occasion : la concession toulousaine d’Agest est installée à Muret.",
+      "adresse": { "rue": "4 rue de Marclan", "cp": "31600", "ville": "Muret" },
+      "tel": "05 59 14 48 21",
+      "site": "https://www.agest.com/",
+      "siteAffiche": "agest.com"
+    },
+    {
+      "id": "tutti-pizza",
+      "nom": "Tutti Pizza",
+      "nomDe": "de Tutti Pizza",
+      "type": "Restaurant",
+      "activite": "Pizzeria",
+      "texte": "Pâte maison et pizzas à partager : l’adresse de Villemur-sur-Tarn d’une enseigne qui compte plus de 80 pizzerias.",
+      "adresse": { "ville": "Villemur-sur-Tarn" },
+      "site": "https://www.tutti-pizza.com/",
+      "siteAffiche": "tutti-pizza.com"
+    },
+    {
+      "id": "isp-nettoyage",
+      "nom": "ISP Nettoyage",
+      "nomDe": "d’ISP Nettoyage",
+      "type": "LocalBusiness",
+      "activite": "Nettoyage",
+      "texte": "Bureaux, commerces, résidences, fins de chantier : parmi ses interventions figure le gymnase de Pompertuzat, au sud-est de Toulouse.",
+      "secteur": "Toulouse et sa périphérie",
+      "tel": "06 61 97 40 26",
+      "courriel": "contact31@ispnettoyage.com",
+      "site": "https://ispnettoyage.com/",
+      "siteAffiche": "ispnettoyage.com"
+    },
+    {
+      "id": "hotel-lhotan",
+      "nom": "Hôtel L’Hotan",
+      "nomDe": "de l’Hôtel L’Hotan",
+      "type": "Hotel",
+      "activite": "Hôtel-restaurant",
+      "texte": "Un trois-étoiles aux portes de Toulouse, avec sauna, jacuzzi et salle de sport.",
+      "adresse": { "rue": "80 route d’Espagne, 5 allées des Fresnes", "cp": "31120", "ville": "Portet-sur-Garonne" },
+      "tel": "05 62 87 14 14",
+      "site": "https://www.hotel-hotan.fr/",
+      "siteAffiche": "hotel-hotan.fr"
+    },
+    {
+      "id": "o2",
+      "nom": "O2",
+      "nomDe": "d’O2",
+      "type": "LocalBusiness",
+      "activite": "Services à la personne",
+      "texte": "Ménage, repassage, garde d’enfants et aide aux seniors, par l’agence de Portet-sur-Garonne d’un réseau actif depuis 1996.",
+      "adresse": { "rue": "25 rue du Commerce", "cp": "31120", "ville": "Portet-sur-Garonne" },
+      "tel": "02 43 72 02 02",
+      "site": "https://www.o2.fr/",
+      "siteAffiche": "o2.fr"
+    }
+  ]
+}

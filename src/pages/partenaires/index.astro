@@ -1,0 +1,251 @@
+---
+/* LES PARTENAIRES (30/11/2026) — page demandée pour tous les sites Boxing
+   Center : l’activité de chaque partenaire, ses coordonnées, et ses remises
+   s’il y en a. Les logos sont détourés des affiches « Merci à notre
+   partenaire » publiées par Boxing Center, et posés sur des plaques d’acier
+   brossé — le métal de ce site, celui des plaques de prix, avec ses rivets.
+   Les données vivent dans src/partenaires.json ; les phrases y sont propres
+   à ce site. Les liens sortants portent rel="sponsored" : ce sont des
+   partenaires, Google demande qu’on le dise. */
+import DATA from "../../partenaires.json";
+import { SALLE } from "../../../public/assets/js/data.js";
+const P = DATA.partenaires;
+const BASE = "https://mmatoulouse.com";
+const URL = BASE + "/partenaires/";
+const IMG = "/assets/img/ram/partenaires";
+const TITRE = "Les partenaires du Boxing Center Ramonville";
+const DESC = "Karting 2 Muret, Agest, Tutti Pizza, ISP Nettoyage, l’Hôtel L’Hotan et O2 soutiennent le Boxing Center : ce que fait chacun, son adresse, son téléphone.";
+const OG = BASE + "/assets/img/ram/og/partenaires.jpg";
+const OG_ALT = "Les logos des six partenaires du Boxing Center sur des plaques d’acier : Karting 2 Muret, Agest, Tutti Pizza, ISP Nettoyage, Hôtel L’Hotan et O2";
+const tel = (t) => "+33" + t.replace(/\D/g, "").slice(1);
+const entite = (p) => {
+  const e = { "@type": p.type, name: p.nom, description: p.texte };
+  if (p.adresse) {
+    e.address = { "@type": "PostalAddress", addressLocality: p.adresse.ville, addressCountry: "FR" };
+    if (p.adresse.rue) e.address.streetAddress = p.adresse.rue;
+    if (p.adresse.cp) e.address.postalCode = p.adresse.cp;
+  }
+  if (p.secteur) e.areaServed = p.secteur;
+  if (p.tel) e.telephone = tel(p.tel);
+  if (p.courriel) e.email = p.courriel;
+  if (p.site) e.url = p.site;
+  e.logo = `${BASE}${IMG}/logo-${p.id}.webp`;
+  return e;
+};
+const LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "CollectionPage", "@id": URL + "#webpage", url: URL, name: TITRE, description: DESC, inLanguage: "fr-FR",
+      isPartOf: { "@id": BASE + "/#website" }, about: { "@id": BASE + "/#salle" }, breadcrumb: { "@id": URL + "#breadcrumb" },
+      primaryImageOfPage: { "@type": "ImageObject", url: OG, width: 1200, height: 630 },
+      mainEntity: { "@id": URL + "#partenaires" } },
+    { "@type": "BreadcrumbList", "@id": URL + "#breadcrumb", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: BASE + "/" },
+      { "@type": "ListItem", position: 2, name: "Les partenaires", item: URL } ] },
+    { "@type": "ItemList", "@id": URL + "#partenaires", name: "Les partenaires du Boxing Center", numberOfItems: P.length,
+      itemListElement: P.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: entite(p) })) },
+  ],
+});
+---
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{TITRE}</title>
+  <meta name="description" content={DESC} />
+  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin />
+  <link rel="preload" href="/fonts/chakrapetch-700-latin.woff2?v=19" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/manrope-var-latin.woff2?v=19" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/jetbrainsmono-var-latin.woff2?v=19" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=19" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=27" />
+  <link rel="stylesheet" href="/assets/css/discipline.css?v=3" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Boxing Center Ramonville" />
+  <link rel="canonical" href={URL} />
+  <meta name="theme-color" content="#070a12" />
+  <link rel="icon" href="/favicon-16.png?i=3" type="image/png" sizes="16x16" />
+  <link rel="icon" href="/favicon.png?i=3" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-48.png?i=3" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon-96.png?i=3" type="image/png" sizes="96x96" />
+  <link rel="shortcut icon" href="/favicon.png?i=3" />
+  <link rel="icon" href="/favicon-192.png?i=3" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?i=3" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Boxing Center Ramonville" />
+  <meta property="og:title" content={TITRE} />
+  <meta property="og:description" content={DESC} />
+  <meta property="og:url" content={URL} />
+  <meta property="og:image" content={OG} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content={OG_ALT} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={TITRE} />
+  <meta name="twitter:description" content={DESC} />
+  <meta name="twitter:image" content={OG} />
+  <meta name="twitter:image:alt" content={OG_ALT} />
+  <script is:inline>
+    document.documentElement.classList.add('fx');
+  </script>
+  <style is:inline>
+    /* La liste commence juste sous le chapô : il la présente déjà. */
+    .pt-section { padding-top: clamp(1.2rem, 3vw, 2.4rem); }
+    /* Six fiches : une, deux ou trois colonnes — jamais une rangée à moitié vide. */
+    .pt-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(.8rem, 1.6vw, 1.1rem); grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 640px) { .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .pt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    /* La fiche : un panneau navy aux coins coupés, comme les portes du site. */
+    .pt { --coin: 16px; display: flex; flex-direction: column; padding: .55rem .55rem 0;
+      background: var(--paper-2); border: 1px solid var(--line);
+      clip-path: polygon(var(--coin) 0, calc(100% - var(--coin)) 0, 100% var(--coin), 100% calc(100% - var(--coin)),
+        calc(100% - var(--coin)) 100%, var(--coin) 100%, 0 calc(100% - var(--coin)), 0 var(--coin)); }
+    /* La plaque : l’acier brossé des plaques de prix, éclairci pour que chaque logo garde ses couleurs,
+       ses quatre rivets et ses coins coupés — l’octogone. */
+    .pt__plaque { --coin: 11px; position: relative; margin: 0; aspect-ratio: 16 / 10;
+      background: linear-gradient(112deg, #f6f8fc 0%, #e5ebf3 28%, #d2dbe7 52%, #e4e9f2 72%, #cad3e1 100%);
+      clip-path: polygon(var(--coin) 0, calc(100% - var(--coin)) 0, 100% var(--coin), 100% calc(100% - var(--coin)),
+        calc(100% - var(--coin)) 100%, var(--coin) 100%, 0 calc(100% - var(--coin)), 0 var(--coin));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(13,20,32,.16); }
+    .pt__plaque::before { content: ""; position: absolute; inset: 9px; pointer-events: none; z-index: 1;
+      --rivet: radial-gradient(circle at 50% 50%, #7f8ea6 0 2.4px, rgba(255,255,255,.85) 3px, transparent 3.8px);
+      background: var(--rivet) 0 0 / 10px 10px no-repeat, var(--rivet) 100% 0 / 10px 10px no-repeat,
+        var(--rivet) 0 100% / 10px 10px no-repeat, var(--rivet) 100% 100% / 10px 10px no-repeat; }
+    .pt__plaque img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .pt__corps { flex: 1; display: flex; flex-direction: column; gap: .45rem; padding: 1.1rem .8rem 1.3rem; }
+    .pt__act { font: 600 var(--step--2)/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .pt__nom { margin: 0; font: 700 clamp(1.2rem, 1.05rem + .6vw, 1.5rem)/1.05 var(--f-display); text-transform: uppercase;
+      letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+    .pt__desc { margin: 0; color: var(--ink-soft); font-size: var(--step--1); line-height: 1.55; }
+    /* Les coordonnées, alignées en bas de chaque fiche : d’une fiche à l’autre, le téléphone est au même étage. */
+    .pt__coord { margin: auto 0 0; padding-top: .9rem; border-top: 1px solid var(--line-soft); display: grid; gap: .6rem; }
+    .pt__coord div { display: grid; gap: .15rem; }
+    .pt__coord dt { font: 600 .66rem/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .pt__coord dd { margin: 0; color: var(--ink); font-size: var(--step--1); line-height: 1.45; overflow-wrap: anywhere; }
+    .pt__coord a { color: var(--accent-2); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+    .pt__coord a:hover, .pt__coord a:focus-visible { text-decoration-color: currentColor; }
+    .pt .nw { white-space: nowrap; }
+    /* L’affiche « Merci à nos partenaires », telle que Boxing Center l’a publiée. */
+    .pt-affiche { display: grid; gap: clamp(1.6rem, 4vw, 3.2rem); align-items: center; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 860px) { .pt-affiche { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); } }
+    .pt-affiche__fig { margin: 0; justify-self: center; width: min(100%, 340px); }
+    .pt-affiche__fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .pt-affiche__txt h2 { font-size: clamp(1.9rem, 1.2rem + 3vw, 3.4rem); margin: 1rem 0 1.2rem; }
+    .pt-affiche__txt p { color: var(--ink-soft); font-size: var(--step-0); line-height: 1.6; max-width: 52ch; }
+    .pt-fin__txt { color: var(--ink-soft); line-height: 1.6; max-width: 46ch; margin: 1rem auto 0; }
+  </style>
+  <script is:inline defer src="/assets/vendor/gsap.min.js?v=19"></script>
+  <script is:inline defer src="/assets/vendor/ScrollTrigger.min.js?v=19"></script>
+  <script is:inline defer src="/assets/vendor/lenis.min.js?v=19"></script>
+  <script is:inline type="application/ld+json" set:html={LD}></script>
+</head>
+
+<body data-page="partenaires">
+  <a class="sr-only" href="#main">Aller au contenu</a>
+  <div id="nav"></div>
+  <div id="drawer"></div>
+
+  <main id="main">
+    <header class="phero" aria-label="Les partenaires du Boxing Center">
+      <div class="sky" aria-hidden="true"><canvas class="sky__stars"></canvas><div class="sky__haze"></div><div class="sky__moon"></div></div>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Fil d’ariane"><a href="/">Accueil</a> / <span>Partenaires</span></nav>
+        <span class="eyebrow dp-eyebrow">Six entreprises</span>
+        <h1 class="display phero__title phero__title--long"><span class="reveal-mask"><span>Les partenaires</span></span><span class="reveal-mask"><span class="tint">du Boxing Center.</span></span></h1>
+        <p class="phero__lead" data-reveal>Karting, camping-cars, pizzeria, propreté, hôtellerie, services à domicile&nbsp;: six entreprises de la région toulousaine soutiennent les clubs Boxing Center, dont celui de Ramonville. Voici ce que fait chacune, et comment la joindre.</p>
+      </div>
+    </header>
+
+    <section class="section pt-section" aria-label="Les six partenaires">
+      <div class="wrap">
+        <ul class="pt-grid" data-reveal-group>
+          {P.map((p, i) => (
+            <li class="pt">
+              <figure class="pt__plaque"><img src={`${IMG}/logo-${p.id}-600.webp`} srcset={`${IMG}/logo-${p.id}-600.webp 600w, ${IMG}/logo-${p.id}.webp 1200w`}
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw" alt={`Logo ${p.nomDe}`} width="1200" height="750"
+                loading={i < 3 ? "eager" : "lazy"} decoding="async" /></figure>
+              <div class="pt__corps">
+                <span class="pt__act">{p.activite}</span>
+                <h2 class="pt__nom">{p.nom}</h2>
+                <p class="pt__desc">{p.texte}</p>
+                <dl class="pt__coord">
+                  {p.adresse && (<div><dt>{p.adresse.rue ? "Adresse" : "Ville"}</dt><dd>{p.adresse.rue && `${p.adresse.rue}, `}<span class="nw">{[p.adresse.cp, p.adresse.ville].filter(Boolean).join(" ")}</span></dd></div>)}
+                  {p.secteur && (<div><dt>Secteur</dt><dd>{p.secteur}</dd></div>)}
+                  {p.tel && (<div><dt>Téléphone</dt><dd><a href={`tel:${tel(p.tel)}`}>{p.tel}</a></dd></div>)}
+                  {p.courriel && (<div><dt>Courriel</dt><dd><a href={`mailto:${p.courriel}`}>{p.courriel}</a></dd></div>)}
+                  {p.remise && (<div><dt>Remise adhérent</dt><dd>{p.remise}</dd></div>)}
+                  {p.site && (<div><dt>Site</dt><dd><a href={p.site} target="_blank" rel="sponsored noopener">{p.siteAffiche}&nbsp;↗</a></dd></div>)}
+                </dl>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t-affiche">
+      <div class="wrap pt-affiche">
+        <figure class="pt-affiche__fig" data-reveal><img src={`${IMG}/affiche-merci-a-nos-partenaires-640.webp`}
+          srcset={`${IMG}/affiche-merci-a-nos-partenaires-640.webp 640w, ${IMG}/affiche-merci-a-nos-partenaires.webp 1024w`}
+          sizes="(min-width: 860px) 340px, 88vw" width="1024" height="1536" loading="lazy" decoding="async"
+          alt="Affiche « Merci à nos partenaires » signée Boxing Center, avec les logos de Karting 2 Muret, Agest, Tutti Pizza, ISP Nettoyage, l’Hôtel L’Hotan et O2" /></figure>
+        <div class="pt-affiche__txt" data-reveal>
+          <span class="eyebrow">L’affiche</span>
+          <h2 class="display" id="t-affiche">Six logos, <span class="tint">un seul merci.</span></h2>
+          <p>Chaque partenaire a son affiche «&nbsp;Merci à notre partenaire&nbsp;»&nbsp;; celle-ci les réunit tous les six, dans l’ordre de cette page.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dp-bande" aria-labelledby="t-fin">
+      <div class="wrap dp-fin" data-reveal>
+        <h2 class="display" id="t-fin">Ton entreprise <span class="tint">aux côtés du club&nbsp;?</span></h2>
+        <p class="pt-fin__txt">Pour proposer un partenariat, appelle l’accueil au <span class="nw">{SALLE.phone}</span> ou passe au {SALLE.address.full}, au terminus du métro&nbsp;B.</p>
+        <div class="dp-actions">
+          <a class="btn btn--primary" href={`tel:${SALLE.phoneHref}`}><span>Appeler le club</span></a>
+          <a class="btn btn--ghost" href="/contact/"><span>Venir au club</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <a class="chatbot" href="tel:+33939036748" aria-label="Une question ? Appelle la salle Boxing Center Ramonville">
+    <span class="chatbot__icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><mask id="bc-m-ramonville" maskUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fff"/><path d="M7.4 8.9 11.0 9.9 11.0 11.7 7.4 10.7Z" fill="#000"/><path d="M16.6 8.9 13.0 9.9 13.0 11.7 16.6 10.7Z" fill="#000"/><rect x="10.1" y="14.8" width="3.8" height="1.4" rx=".65" fill="#000"/></mask><path d="M4.4 12.9a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill="currentColor"/><path d="M19.6 12.9a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill="currentColor"/><path d="M8.1 1.2h7.8l4.5 4.5v8.4l-2.7 2.7.9 3.4a.55.55 0 0 1-.8.63L14 18.6H8.1L3.6 14.1V5.7Z" fill="currentColor" mask="url(#bc-m-ramonville)"/></svg></span>
+    <span class="chatbot__label">Une question&nbsp;? Appelle la salle</span>
+  </a>
+  <script is:inline>
+    (function () {
+      var pastille = document.querySelector("a.chatbot");
+      if (!pastille) return;
+      var venue = null;
+      function venir() {
+        if (venue) return venue;
+        var f = document.createElement("link");
+        f.rel = "stylesheet"; f.href = "/assets/css/chatbot.css?v=19";
+        document.head.appendChild(f);
+        venue = import("/assets/js/chatbot.js?v=22").catch(function () { venue = null; });
+        return venue;
+      }
+      ["pointerenter", "touchstart", "focus"].forEach(function (e) {
+        pastille.addEventListener(e, venir, { once: true, passive: true });
+      });
+      pastille.addEventListener("click", function (e) {
+        if (pastille.hasAttribute("aria-expanded")) return;
+        e.preventDefault();
+        var p = venir();
+        if (p) p.then(function () { pastille.click(); });
+        else window.location.href = pastille.href;
+      });
+    })();
+  </script>
+  <script is:inline type="module" src="/assets/js/site.js?v=27"></script>
+  <script is:inline type="module" src="/assets/js/sky.js?v=20"></script>
+  <script is:inline type="module" src="/assets/js/page.js?v=26"></script>
+</body>
+</html>

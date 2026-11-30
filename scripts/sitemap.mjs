@@ -151,6 +151,11 @@ const PAGES = [
   /* la page de « MMA Toulouse » (12/10/2026) : la cage de Ramonville et les deux autres cages du réseau */
   { chemin: "mma-toulouse/", priorite: "0.8", freq: "monthly", imgs: [["/assets/img/ram/photos/octogone-cours-vue-plongeante-boxing-center-ramonville.webp", `L’octogone de 7 m — ${CLUB}`, "Un cours dans l’octogone de 7 m du Boxing Center Ramonville, vu de la mezzanine."]] },
   ...LIGNES_CONSEILS,
+  /* les partenaires du réseau (30/11/2026) : l’affiche « Merci à nos partenaires » et les six logos */
+  { chemin: "partenaires/", priorite: "0.4", freq: "monthly", imgs: [
+    ["/assets/img/ram/partenaires/affiche-merci-a-nos-partenaires.webp", "Merci à nos partenaires — Boxing Center", "L’affiche des six partenaires du Boxing Center : Karting 2 Muret, Agest, Tutti Pizza, ISP Nettoyage, Hôtel L’Hotan et O2."],
+    ...JSON.parse(await readFile(join(ROOT, "src", "partenaires.json"), "utf8")).partenaires.map((p) => [`/assets/img/ram/partenaires/logo-${p.id}.webp`, `${p.nom} — partenaire du Boxing Center`, p.texte]),
+  ] },
   /* Les fiches destinees aux IA. Un robot ne les decouvre autrement que par
      robots.txt : les declarer ici les met au meme rang que les pages.
      `fichier: true` : ce ne sont pas des dossiers avec un index.html. */

@@ -1090,5 +1090,6 @@ export const PAGES_DU_SITE = [
   { href: "/mma-toulouse/", t: "MMA Toulouse", d: "La cage de 7 m, au sud-est de la ville." },
   { href: "/conseils/", t: "Les conseils", d: "Bien s’équiper pour commencer." },
   { href: "/nos-clubs/", t: "Les 5 clubs", d: "Le réseau Boxing Center à Toulouse." },
+  { href: "/partenaires/", t: "Les partenaires", d: "Six entreprises qui soutiennent le réseau." },
   { href: "/contact/", t: "Contact", d: "Adresse, accès, horaires, questions." },
 ];

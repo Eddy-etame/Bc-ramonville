@@ -226,6 +226,7 @@ function mountFooter() {
             <h4>Le réseau</h4>
             ${lienExt(LINKS.groupe, "Le site officiel — boxingcenter.fr", "Le site du réseau Boxing Center")}
             ${lienExt(LINKS.boutique, "La boutique — box-plus", "box-plus — la boutique Boxing Center")}
+            <a href="/partenaires/">Les partenaires</a>
             ${lienExt(LINKS.instagram, "Instagram")}
             ${lienExt(LINKS.facebook, "Facebook")}
           </div>
