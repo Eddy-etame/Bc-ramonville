@@ -20,17 +20,22 @@
      l’écran — jamais la même offre deux fois sous les yeux — et quand le
      menu est ouvert (CSS).
    ===================================================================== */
-const ETUDIANT = "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines";
-const ADULTE = "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines";
+/* Noël 2026 : deux faces de plus en tête de chaque alternance, et la plaque
+   de poche qui s'ouvre en grand une fois par jour — jusqu'au 31/12. */
+import { facesNoel, monterNoel, noelActif } from "./noel.js?v=1";
+const ETUDIANT = "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026";
+const ADULTE = "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026";
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TEMPS = 5200;   // durée d’affichage d’une offre
 const DUREE = 900;    // durée du passage (= animations CSS)
 const armes = new Set();
-let phase = 0;        // 0 = étudiant, 1 = adulte
+let phase = 0;        // 0 = étudiant, 1 = adulte — à Noël : 0-1 Noël, 2 étudiant, 3 adulte
+const NB = () => (noelActif() ? 4 : 2);
 
 function poser(el, n, anime) {
   const faces = [...el.children].filter((c) => c.classList.contains("alt__face"));
   if (faces.length < 2) return;
+  n %= faces.length;
   const cur = faces.findIndex((f) => f.classList.contains("is-on"));
   if (cur === n) return;
   /* le lien suit la face qui entre — dès le début du passage */
@@ -38,6 +43,12 @@ function poser(el, n, anime) {
   if (hote && faces[n].dataset.href) {
     hote.href = faces[n].dataset.href;
     if (faces[n].dataset.label) hote.setAttribute("aria-label", faces[n].dataset.label);
+    /* la plaque dit « J’en profite » sur une face de Noël, « Je m’inscris » sinon */
+    const go = hote.querySelector(".plaque__go");
+    if (go) {
+      go.dataset.base ??= go.firstChild.nodeValue;
+      go.firstChild.nodeValue = faces[n].dataset.noel ? "J’en profite " : go.dataset.base;
+    }
   }
   const fin = () => {
     faces.forEach((f, k) => {
@@ -54,9 +65,40 @@ function poser(el, n, anime) {
   setTimeout(fin, DUREE);
 }
 
+/* Les deux faces de Noël, glissées en tête et posées tout de suite : la
+   page s'ouvre sur Noël, puis l'horloge enchaîne sur l'étudiant et l'adulte. */
+function noeliser(el) {
+  const faces = [...el.children].filter((c) => c.classList.contains("alt__face"));
+  if (!noelActif() || faces.length !== 2 || el.dataset.noel) return;
+  el.dataset.noel = "1";
+  const plaque = faces[0].classList.contains("plaque__face");
+  const gabarit = plaque ? "plaque" : el.closest("a.btn, a.plaque") ? "bouton" : "ligne";
+  const ajout = facesNoel(gabarit).map((f) => {
+    const s = document.createElement("span");
+    s.className = (plaque ? "plaque__face " : "") + "alt__face";
+    s.setAttribute("aria-hidden", "true");
+    s.dataset.noel = "1";
+    if (gabarit !== "ligne") { s.dataset.href = f.href; s.dataset.label = f.label; }
+    s.innerHTML = f.html;
+    return s;
+  });
+  faces[0].before(...ajout);
+  faces.forEach((f) => { f.classList.remove("is-on"); f.setAttribute("aria-hidden", "true"); });
+  ajout[0].classList.add("is-on");
+  ajout[0].setAttribute("aria-hidden", "false");
+  const hote = el.closest("a");
+  if (hote && gabarit !== "ligne") {
+    hote.href = ajout[0].dataset.href;
+    hote.setAttribute("aria-label", ajout[0].dataset.label);
+    const go = hote.querySelector(".plaque__go");
+    if (go) { go.dataset.base ??= go.firstChild.nodeValue; go.firstChild.nodeValue = "J’en profite "; }
+  }
+}
+
 function armer(el) {
   if (el.dataset.alterneArme) return;
   el.dataset.alterneArme = "1";
+  noeliser(el);
   const hote = el.closest("a, button") || el;
   el._retenu = false;
   el._vu = true;
@@ -80,7 +122,7 @@ export function armerAlternances(scope = document) {
 
 function tic() {
   if (document.hidden) return;
-  phase = 1 - phase;
+  phase = (phase + 1) % NB();
   armes.forEach((el) => {
     if (!el.isConnected) { armes.delete(el); return; }
     if (!el._retenu) poser(el, phase, el._vu);
@@ -166,6 +208,7 @@ export function demarrerOffres() {
   demarre = true;
   monterFlotte();
   armerAlternances();
+  monterNoel({ cadran: document.querySelector(".flotte") });
   /* page.js peint ses cartes APRÈS ce module (le bouton étudiant / adulte
      des disciplines) : tout [data-alterne] qui arrive est armé. */
   new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {

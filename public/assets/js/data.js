@@ -90,19 +90,19 @@ export const LINKS = {
      fait entrer, pas le moins cher. Deux portes, dans cet ordre : l'étudiant
      (carte étudiante requise), puis l'adulte. Sans UTM, comme les autres
      liens de la boutique posés dans les pages. */
-  etudiant: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines",
-  adulte: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines",
+  etudiant: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
+  adulte: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
   /* la liste des abonnements sans engagement, puis les formules comptant */
-  sansEngagement: "https://boutique.boxingcenter.fr/abonnements#prelevement",
-  comptant: "https://boutique.boxingcenter.fr/abonnements#comptant",
+  sansEngagement: "https://boutique.boxingcenter.fr/abonnements?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026#prelevement",
+  comptant: "https://boutique.boxingcenter.fr/abonnements?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026#comptant",
   /* Ne sert PLUS que la ligne « Séance d’essai » de la grille tarifs.
      Ailleurs le 10 € a quitté le site : ordre d’Eddy du 24/08/2026, le
      prix ne vit que dans la section tarifs et dans le bot. */
-  essai: "https://boutique.boxingcenter.fr/seance-essai",
-  abos: "https://boutique.boxingcenter.fr/abonnements",
-  enfants: "https://boutique.boxingcenter.fr/abonnements#enfants",
-  coachings: "https://boutique.boxingcenter.fr/coachings",
-  boutique: "https://boutique.boxingcenter.fr/",   // la BOUTIQUE, pas un rayon (parité Minimes/St-Cyprien)
+  essai: "https://boutique.boxingcenter.fr/seance-essai?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
+  abos: "https://boutique.boxingcenter.fr/abonnements?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
+  enfants: "https://boutique.boxingcenter.fr/abonnements?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026#enfants",
+  coachings: "https://boutique.boxingcenter.fr/coachings?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
+  boutique: "https://boutique.boxingcenter.fr/?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",   // la BOUTIQUE, pas un rayon (parité Minimes/St-Cyprien)
   groupe: "https://boxingcenter.fr/",
   facebook: "https://www.facebook.com/BoxingCenterToulouse/",
   instagram: "https://www.instagram.com/boxingcentertoulouse/",
@@ -743,7 +743,7 @@ const _PROMOS = {
       CONDITIONS_COMMERCIALES.sansEngagement.badge,
     ],
     cta: "Inscription étudiant · 36,99 € / 4 sem.",
-    href: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines",
+    href: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
   },
   adulte: {
     name: "Abonnement adulte",
@@ -757,7 +757,7 @@ const _PROMOS = {
       CONDITIONS_COMMERCIALES.sansEngagement.badge,
     ],
     cta: "Inscription adulte · 44,99 € / 4 sem.",
-    href: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines",
+    href: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
   },
 };
 
@@ -776,7 +776,7 @@ const _TARIFS = [
       CONDITIONS_COMMERCIALES.sansEngagement.badge,
     ],
     cta: "Inscription étudiant · 36,99 € / 4 sem.",
-    href: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines",
+    href: "https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
     highlight: true,
     badge: "Carte étudiante",
   },
@@ -791,7 +791,7 @@ const _TARIFS = [
       CONDITIONS_COMMERCIALES.sansEngagement.badge,
     ],
     cta: "Inscription adulte · 44,99 € / 4 sem.",
-    href: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines",
+    href: "https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
     highlight: true,
     badge: "Les 5 salles",
   },
@@ -802,7 +802,7 @@ const _TARIFS = [
     feature: "6 mois 250 € · 12 mois 400 €",
     items: ["3 mois : 150 €", "6 mois : 250 €", "12 mois : 400 €"],
     cta: "Voir les formules comptant",
-    href: "https://boutique.boxingcenter.fr/abonnements#comptant",
+    href: "https://boutique.boxingcenter.fr/abonnements?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026#comptant",
     highlight: false,
   },
   {
@@ -812,7 +812,7 @@ const _TARIFS = [
     feature: "Baby Boxe 250 € · dès 3 ans, mercredi & samedi",
     items: ["Baby Boxe 3/6 ans : 250 €/an", "Éducative 7/11 & ados 12/16 : 295 €/an", "Encadrée par Valentin Guth"],
     cta: "Inscrire mon enfant",
-    href: "https://boutique.boxingcenter.fr/abonnements#enfants",
+    href: "https://boutique.boxingcenter.fr/abonnements?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026#enfants",
     highlight: false,
   },
   {
@@ -822,7 +822,7 @@ const _TARIFS = [
     feature: "Une séance avant de choisir",
     items: ["Paiement à la séance", "Réservation en ligne", "Conditions à confirmer avec la salle"],
     cta: "Je viens essayer · 10 €",
-    href: "https://boutique.boxingcenter.fr/seance-essai",
+    href: "https://boutique.boxingcenter.fr/seance-essai?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026",
     highlight: false,
   },
 ];

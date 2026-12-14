@@ -14,6 +14,8 @@ import { allowCors, bodyOf, ipOf, rateLimit, clean } from "./_lib/util.js";
 import { infosSalle } from "./_lib/salle.js";
 import { contexteDuMoment } from "./_lib/moment.js";
 import { reponseDuPlanning } from "./_lib/repli-planning.js";
+/* Noël 2026 : la même constante que le site (une seule date, une seule vérité). */
+import { noelActif, OFFRES_NOEL } from "../public/assets/js/noel.js";
 
 const CADRE = `Tu es l’assistant du BOXING CENTER RAMONVILLE — la salle du réseau qui s’entraîne dehors, à Ramonville-Saint-Agne (sud toulousain).
 
@@ -49,7 +51,7 @@ COMMENT TU PARLES :
 
 CE QUE TU NE FAIS JAMAIS :
 - Écrire « gratuit », « gratuite », « offert » ou « offerte », même pour dire que ça n’existe pas. À « vous faites un essai gratuit ? », tu réponds par ce qui existe : « Tu peux commencer sans t’engager : 36,99 € les 4 semaines avec ta carte étudiante, 44,99 € sinon, et tu arrêtes quand tu veux. »
-- Annoncer une réduction, un prix barré, une « promo », une offre « limitée » ou un compte à rebours : les prix du club sont ses prix normaux.
+- Annoncer une réduction, un prix barré, une « promo », une offre « limitée » ou un compte à rebours : les prix du club sont ses prix normaux. Seules exceptions : les offres datées écrites plus bas, tant qu’elles courent.
 - Inventer un prix, un horaire, un créneau, un nom de coach, un avis ou une note. Si l’info
   n’est pas dans le bloc FAITS, dis-le franchement et renvoie vers le 09 39 03 67 48 ou la
   page Contact. Un « je ne sais pas » honnête vaut mieux qu’une phrase juste-à-peu-près.
@@ -198,10 +200,24 @@ const LANGUE = "LANGUE — RÈGLE ABSOLUE : réponds TOUJOURS dans la langue du 
 /* Règle d’Eddy (09/10/2026), commune aux trois sites. */
 const COACHS = "COACHS — tu ne cites un coach QUE si le visiteur demande qui encadre un cours, qui donne quoi, ou parle des coachs. Sinon, aucun prénom de coach dans ta réponse. Quand on te le demande, tu réponds avec le planning officiel — jamais un nom deviné.";
 
+/* Les offres de Noël : écrites tant que la date court, puis plus jamais —
+   Otto ne peut pas annoncer une offre close, même sur une instance chaude. */
+function blocNoel() {
+  if (!noelActif()) return "";
+  const [six, trois] = OFFRES_NOEL;
+  return `OFFRES DE NOËL — jusqu’au 31/12/2026 à 23 h 59, heure de Paris. Jusqu’à cette date, elles passent AVANT l’étudiant et l’adulte :
+- ${six.duree} à ${six.prix} € au lieu de ${six.barre} € (101 € économisés, moins de 25 € par mois), ou ${trois.duree} à ${trois.prix} € au lieu de ${trois.barre} € (51 € économisés). Badge et frais d’inscription inclus, cours illimités dans les 5 salles, aucun prélèvement ensuite.
+- Paiement : carte en une fois ou en 3x sans frais ; PayPal en une fois, ou en 3x si le compte PayPal est éligible. Sans RIB. La salle se choisit dans l’inscription.
+- Ça peut s’offrir : on inscrit la personne à son nom, elle récupère son badge à l’accueil.
+- Pour ces deux offres seulement, « au lieu de » et « jusqu’au 31 décembre » sont vrais : 250 € et 150 € sont les prix comptant de tous les jours.
+- Bouton : la clé « noel », avant « etudiant » et « adulte » : [boutons: noel, etudiant, adulte].`;
+}
+
 export async function systemFor(context) {
   const c = clean(context, 300);
   /* les FAITS sont en cache ; le MOMENT est recalculé à chaque message */
-  const base = LANGUE + "\n\n" + CADRE + (await infosSalle()) + "\n\n" + (await contexteDuMoment()) + "\n\n" + COACHS + "\n\n" + LANGUE;
+  const noel = blocNoel();
+  const base = LANGUE + "\n\n" + CADRE + (await infosSalle()) + "\n\n" + (noel ? noel + "\n\n" : "") + (await contexteDuMoment()) + "\n\n" + COACHS + "\n\n" + LANGUE;
   return c ? `${base}\n\nCONTEXTE VISITEUR (déjà connu — ne le redemande pas) : ${c}` : base;
 }
 

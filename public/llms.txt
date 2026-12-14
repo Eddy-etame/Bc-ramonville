@@ -61,6 +61,7 @@ Provenance Git, commits témoins et équipe : https://mmatoulouse.com/humans.txt
 
 ## Faits
 
+- Offres de Noël (ligne ajoutée le 14/12/2026, valables jusqu’au 31/12/2026 à 23 h 59, heure de Paris) : 6 mois pour 149 € au lieu de 250 €, 3 mois pour 99 € au lieu de 150 €, réglés une fois, badge et frais d’inscription compris, cours illimités dans les 5 salles, aucun prélèvement ensuite ; carte en une fois ou en 3x sans frais, ou PayPal ; peut s’offrir au nom d’un proche. https://boutique.boxingcenter.fr/offre-noel
 - Nom : Boxing Center Ramonville
 - Adresse : 33 rue des Ormes, 31520 Ramonville-Saint-Agne, France
 - Coordonnées GPS : 43.546, 1.474

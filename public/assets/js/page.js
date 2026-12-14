@@ -12,6 +12,8 @@ import {
   ENTREE, CARNET, boutonAbonnements,
 } from "./data.js?v=26";
 import { lienDiscipline } from "./disciplines-liens.js?v=1";
+/* Noël 2026 : deux cartes de nuit en tête de la grille des tarifs, jusqu’au 31/12. */
+import { cartesNoel, prixNoel, lienNoel, BOUTON_NOEL } from "./noel.js?v=1";
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -841,8 +843,20 @@ function viserFormule() {
   setTimeout(() => requestAnimationFrame(aller), 350);
 }
 
+const carteNoel = (c) => `
+    <article class="tarif tarif--noel">
+      <span class="tarif__badge">Noël · jusqu’au 31/12</span>
+      <h3 class="tarif__name">${c.nom}</h3>
+      <div class="tarif__price">${prixNoel(c)}</div>
+      <p class="tarif__feature">${c.accroche}</p>
+      <p class="tarif__eco">${c.eco}</p>
+      <ul class="tarif__items">${c.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+      <p class="tarif__paiement">Carte bancaire en une fois ou en 3x sans frais, ou PayPal · sans RIB</p>
+      <a class="btn btn--noel" data-magnetic href="${lienNoel("piege", "tarifs-" + c.cle)}"><span>${BOUTON_NOEL}</span></a>
+    </article>`;
+
 function renderTarifs() {
-  const box = $("#tarifs"); if (box) box.innerHTML = TARIFS.map((t) => `
+  const box = $("#tarifs"); if (box) box.innerHTML = cartesNoel().map(carteNoel).join("") + TARIFS.map((t) => `
     <article class="tarif ${t.highlight ? "tarif--hot" : ""}" id="${ancreTarif(t.name)}">
       ${t.highlight ? `<span class="tarif__badge">${t.badge || "Le + malin"}</span>` : ""}
       <h3 class="tarif__name">${t.name}</h3>

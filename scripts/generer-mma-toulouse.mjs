@@ -61,7 +61,7 @@ const feds = SALLE.federations || [];
 const etatsUnis = NETWORK.find((n) => n.id === "etats-unis");
 const portet = NETWORK.find((n) => n.id === "portet");
 const cageAilleurs = [etatsUnis, portet].filter(Boolean);
-const BOXPLUS_SHELL = "https://boutique.boxingcenter.fr/materiel/produit/gants-mma-the-shell";
+const BOXPLUS_SHELL = "https://boutique.boxingcenter.fr/materiel/produit/gants-mma-the-shell?utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026";
 
 /* ── la tête ─────────────────────────────────────────────────────────── */
 let tete = GABARIT.slice(GABARIT.indexOf("<!doctype html>"), GABARIT.indexOf("</head>"))

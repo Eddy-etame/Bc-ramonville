@@ -20,6 +20,7 @@
    ===================================================================== */
 import { QUICKS, fallbackAnswer } from "./chatbot-kb.js?v=21";
 import { SALLE, NETWORK } from "./data.js?v=26";
+import { noelActif } from "./noel.js?v=1";
 
 /* --------------------------- LES MOTIFS ---------------------------- */
 const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
@@ -99,7 +100,11 @@ function submitLead(payload) {
  *  la mieux amenée se perdrait dans le défilement. La requête se glisse
  *  donc AVANT le croisillon, jamais après.
  * ------------------------------------------------------------------ */
-const UTM = "utm_source=chatbot&utm_medium=bouton&utm_campaign=bc-ramonville";
+/* Jusqu’au 31/12/2026, la campagne est noel-2026 ; bc-ramonville passe dans
+   utm_content pour que l’origine reste lisible. */
+const UTM = noelActif()
+  ? "utm_source=chatbot&utm_medium=bouton&utm_campaign=noel-2026&utm_content=bc-ramonville"
+  : "utm_source=chatbot&utm_medium=bouton&utm_campaign=bc-ramonville";
 function boutique(url) {
   const [base, ancre] = String(url).split("#");
   return base + (base.includes("?") ? "&" : "?") + UTM + (ancre ? "#" + ancre : "");
@@ -107,6 +112,7 @@ function boutique(url) {
 
 /* La pensée Portet émulée : clés fermées → vrais boutons sous les messages. */
 const ACTIONS = {
+  noel:        { label: "Offres de Noël · 149€ ou 99€", href: boutique("https://boutique.boxingcenter.fr/offre-noel") },
   /* l’étudiant d’abord, puis l’adulte — l’ordre du site */
   etudiant:    { label: "Inscription étudiant · 36,99 € / 4 sem.", href: boutique("https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines") },
   adulte:      { label: "Inscription adulte · 44,99 € / 4 sem.", href: boutique("https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines") },
@@ -311,6 +317,8 @@ export function initChatbot() {
        aménagée » faute de savoir. Sans ce filtre, une entrée sans libellé
        peignait une puce « undefined » dans le panneau. */
     chipsEl.innerHTML =
+      /* Noël 2026 : la question des offres de Noël en tête, jusqu’au 31/12. */
+      (noelActif() ? `<button type="button" data-q="Quelles sont les offres de Noël ?">Offres de Noël</button>` : "") +
       QUICKS.filter((q) => q.label)
         .slice(0, 4)
         .map((q) => `<button type="button" data-q="${echappe(q.q).replace(/"/g, "&quot;")}">${echappe(q.label)}</button>`)
@@ -502,7 +510,8 @@ export function initChatbot() {
           ? `Re-salut ${profil.prenom} ! Je suis toujours là — créneaux, octogone, tarifs, école enfants : demande.`
           : _accueilRamonville(),
         700,
-        resolveActions(["etudiant", "adulte"])   /* l’étudiant d’abord, puis l’adulte, comme partout sur le site */
+        /* Noël 2026 : le bouton de Noël passe devant l’étudiant et l’adulte jusqu’au 31/12. */
+        resolveActions(noelActif() ? ["noel", "etudiant", "adulte"] : ["etudiant", "adulte"])   /* l’étudiant d’abord, puis l’adulte, comme partout sur le site */
       );
       /* on ne redemande JAMAIS un prénom déjà donné — c’est la première
          chose qui trahit un robot */

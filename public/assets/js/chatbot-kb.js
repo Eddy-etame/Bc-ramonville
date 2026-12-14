@@ -15,6 +15,8 @@
 /* Le planning, pour les deux réponses qui dépendent de lui : l’âge d’un
    enfant et « ce soir / demain ». Alias propre : aucune collision possible. */
 import { SCHEDULE as PLANNING_KB } from "./data.js?v=26";
+/* Noël 2026 : la base locale (navigateur ET serveur) vend Noël d’abord, jusqu’au 31/12. */
+import { noelActif } from "./noel.js?v=1";
 
 export const QUICKS = [
   {
@@ -155,10 +157,15 @@ function reponseDuJour(msg) {
   return `C’est fini pour aujourd’hui. Prochains cours ${JOURS_KB[cle]} : ${liste(du(cle))}. [boutons: planning]`;
 }
 
+const NOEL_RE = /no[ëe]l|cadeau|offrir|sapin|f[êe]tes|promo|r[ée]duc|6 mois|six mois|3 mois|trois mois|\b149\b|\b99\b/i;
+const NOEL = "Jusqu’au 31 décembre, deux offres de Noël passent devant : 6 mois à 149 € au lieu de 250 €, ou 3 mois à 99 € au lieu de 150 €, réglés une fois, badge et frais d’inscription compris, et plus rien ne se prélève ensuite. Carte en une fois ou en 3x sans frais, ou PayPal ; et ça peut s’offrir, au nom de la personne. [boutons: noel, etudiant, adulte]";
+const NOEL_PRIX = "Le meilleur prix du moment, c’est Noël : 149 € les 6 mois (250 € d’habitude) ou 99 € les 3 mois (150 €), badge et inscription compris, jusqu’au 31 décembre. Sans engagement ensuite : 36,99 € les 4 semaines en étudiant, carte requise, 44,99 € en adulte. [boutons: noel, etudiant, adulte]";
+
 export function fallbackAnswer(msg) {
   if (RULES[0][0].test(msg)) return QUICKS[0].a;           // la clim d’abord, toujours
+  if (noelActif() && NOEL_RE.test(msg)) return NOEL;
   const direct = reponseAge(msg) || reponseDuJour(msg);
   if (direct) return direct;
-  for (const [re, i] of RULES) if (re.test(msg)) return QUICKS[i].a;
+  for (const [re, i] of RULES) if (re.test(msg)) return noelActif() && i === 4 ? NOEL_PRIX : QUICKS[i].a;
   return "Je peux te répondre sur le plateau extérieur, l’octogone, les créneaux, les tarifs ou l’école enfants. Pose ta question — ou appelle la salle au 09 39 03 67 48.";
 }

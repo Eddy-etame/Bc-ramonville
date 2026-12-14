@@ -100,7 +100,12 @@ const discs = DISCIPLINES.map(
 /* /tarifs — les offres et les avis. Chaque formule porte son ancre
    (#tarif-ecole-enfants) : les pages de discipline y renvoient. */
 const ancreTarif = (nom) => "tarif-" + String(nom || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-const tarifs = TARIFS.map(
+/* Noël 2026 : la cuisson suit la page — deux cartes de Noël d'abord, rien après NOEL_FIN. */
+const { cartesNoel, lienNoel, BOUTON_NOEL } = await import(url("noel.js"));
+const tarifsNoel = cartesNoel().map((c) =>
+  `<article><h3>${e(c.nom)}</h3><p><b>${c.prix} €</b> au lieu de ${c.barre} € — ${e(c.eco)}</p><p>${e(c.accroche)}</p>${ul(c.items)}<p><a href="${e(lienNoel("piege", "tarifs-" + c.cle))}">${e(BOUTON_NOEL)}</a></p></article>`
+).join("");
+const tarifs = tarifsNoel + TARIFS.map(
   (t) =>
     `<article id="${ancreTarif(t.name)}"><h3>${e(t.name)}</h3><p><b>${e(t.price)}</b>${t.period ? ` ${e(t.period)}` : ""}</p>${t.feature ? `<p>${e(t.feature)}</p>` : ""}${ul(t.items)}</article>`
 ).join("");

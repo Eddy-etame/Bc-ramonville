@@ -12,7 +12,9 @@
 import { NAV, LINKS, SALLE, SEASON_LABEL, NETWORK, PROCHES, boutonAbonnements } from "./data.js?v=26";
 import { PAGES_DISCIPLINES } from "./disciplines-liens.js?v=1";
 
-import { demarrerOffres } from "./offres.js?v=2";
+import { demarrerOffres } from "./offres.js?v=3";
+/* Noël 2026 : l'entrée de la barre et du menu ; rien après le 31/12 23 h 59. */
+import { boutonNav } from "./noel.js?v=1";
 /* --------------------------- LE MAILLAGE --------------------------- *
    Les liens sortants vers le réseau propriétaire : le site du groupe, la
    boutique, et les quatre salles sœurs. Ils sont présents sur CHAQUE
@@ -99,7 +101,7 @@ function mountNav() {
      à partir de 1160 px). Le tiroir, lui, garde le libellé entier. */
   const links = NAV.filter((n) => n.href !== "/" && n.top !== false).map(
     (n) => `<a href="${n.href}"${n.href === path ? ' aria-current="page"' : ""}>${n.short || n.label}</a>`
-  ).join("");
+  ).join("") + boutonNav("barre");
   document.getElementById("nav").innerHTML = `
     <nav class="nav" id="site-nav">
       <a class="nav__brand" href="/" aria-label="Boxing Center Ramonville — accueil"${home ? ' aria-current="page"' : ""}>
@@ -140,6 +142,7 @@ function mountNav() {
       </div>
       <nav class="menu__nav">${menuLinks}</nav>
       <div class="menu__foot">
+        ${boutonNav("menu")}
         ${boutonAbonnements()}
         <div class="menu__ext">
           ${lienExt(LINKS.groupe, "Le site officiel — boxingcenter.fr")}
@@ -189,6 +192,7 @@ function mountNav() {
       nav.classList.toggle("is-scrolled", y > 60);
       if (y > last && y > 380 && !menu.classList.contains("is-open")) nav.classList.add("is-hidden");
       else nav.classList.remove("is-hidden");
+      document.documentElement.classList.toggle("nav-cachee", nav.classList.contains("is-hidden"));
       last = y;
     },
   });
@@ -501,7 +505,9 @@ function presentationAssistant() {
   try { if (sessionStorage.getItem(CLE)) return; } catch (e) { /* stockage indispo */ }
 
   let fait = false, bulle = null;
-  const dejaLa = () => !!document.querySelector('[class*="chat__panel"], [class*="chat-panel"], #bcr-panel, #scchat-panel');
+  /* Noël 2026 : le panneau des offres de Noël passe avant la présentation de
+     l'assistant ; une visite n'a jamais les deux. */
+  const dejaLa = () => !!document.querySelector('[class*="chat__panel"], [class*="chat-panel"], #bcr-panel, #scchat-panel, dialog.noel-pop') || document.documentElement.classList.contains("noel-pop-vu");
   const congedier = () => { if (bulle) { bulle.remove(); bulle = null; } };
   const ouvrir = () => pastille.click();
 

@@ -207,6 +207,20 @@
       ],
       "boutons_valides": true,
       "_pourquoi": "Deux questions dans la meme bulle : on ne repond qu'a la derniere, et la premiere information est perdue. Vu en vrai le 24/08 — « tu es seul ou accompagne ? Et tu as deja fait de la boxe ? »"
+    },
+    {
+      "id": "N1",
+      "famille": "noel-2026",
+      "titre": "Offre de Noël (jusqu'au 31/12/2026)",
+      "tours": [
+        "Vous avez une promo pour Noël ?"
+      ],
+      "doit_contenir": [
+        "149",
+        "99",
+        "31 décembre|31/12"
+      ],
+      "boutons_valides": true
     }
   ]
 }

@@ -183,7 +183,7 @@ const html = `${tete}  <script is:inline type="application/ld+json">${JSON.strin
       <div class="wrap">
         <p class="amorce-ram" data-reveal>Un abonnement, les cinq clubs.</p>
         <div class="plaques" data-reveal>
-          <a class="plaque" href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines"
+          <a class="plaque" href="https://boutique.boxingcenter.fr/inscription?product=etudiants-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026"
              aria-label="Abonnement étudiant sans engagement : 36,99 € toutes les 4 semaines, carte étudiante requise. S’inscrire">
             <span class="plaque__sur">Étudiant</span>
             <span class="plaque__prix"><b>36</b><i>€99</i></span>
@@ -191,7 +191,7 @@ const html = `${tete}  <script is:inline type="application/ld+json">${JSON.strin
             <span class="plaque__note">carte étudiante requise</span>
             <span class="plaque__go">Inscription étudiant <i aria-hidden="true">→</i></span>
           </a>
-          <a class="plaque" href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines"
+          <a class="plaque" href="https://boutique.boxingcenter.fr/inscription?product=44-99-4-semaines&utm_source=mmatoulouse.com&utm_medium=lien&utm_campaign=noel-2026"
              aria-label="Abonnement adulte sans engagement : 44,99 € toutes les 4 semaines. S’inscrire">
             <span class="plaque__sur">Adulte</span>
             <span class="plaque__prix"><b>44</b><i>€99</i></span>
