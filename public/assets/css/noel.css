@@ -325,3 +325,14 @@ html:not([data-noel]) .br-chrono { display: none; }
 
 /* le pop-up écrit le paiement en 3x avec ses vraies dates */
 .noel-pop__3x { font-size: .8rem; line-height: 1.4; opacity: .85; margin: 0; }
+
+/* le jeu du héros : l'octogone est une boule à neige — on la secoue */
+.hero__octa { cursor: pointer; }
+.hero__octa.is-secoue { animation: brSecoue .6s cubic-bezier(.36,.07,.19,.97); }
+@keyframes brSecoue { 15% { transform: rotate(-4deg) translateX(-3px); } 35% { transform: rotate(3deg) translateX(3px); } 55% { transform: rotate(-2deg); } 75% { transform: rotate(1deg); } }
+@media (prefers-reduced-motion: reduce) { .hero__octa.is-secoue { animation: none; } }
+.noel-astuce { margin: .4rem auto 0; pointer-events: none; transition: opacity .6s; }
+.noel-astuce.is-vu { opacity: 0; }
+.br-astuce { width: max-content; font: 600 .66rem/1 var(--f-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: #e3f1ff;
+  border: 1px solid rgba(207,230,255,.45); padding: .42rem .7rem; text-align: center; background: rgba(4,10,20,.55);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
