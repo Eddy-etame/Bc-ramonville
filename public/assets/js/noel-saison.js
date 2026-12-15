@@ -116,7 +116,32 @@
   var CHANSON = [MI, MI, MI, MI, MI, MI, MI, SOL, DO, RE, MI, FA, FA, FA, FA, FA, MI, MI, MI, MI, MI, RE, RE, MI, RE, SOL,
                  MI, MI, MI, MI, MI, MI, MI, SOL, DO, RE, MI, FA, FA, FA, FA, FA, MI, MI, MI, MI, SOL, SOL, FA, RE, DO];
   var rang = 0;
+  /* La chanson par morceaux (Eddy, 16/12) : chaque toucher joue la phrase suivante, avec son rythme ;
+     on tape à la suite, les phrases s'enchaînent et la chanson se joue. La file est bornée (2,5 s) :
+     cent touchers ne laissent pas une minute de musique derrière eux. */
+  var TEMPS = 0.2;
+  var PHRASES = [
+    [[MI, 1], [MI, 1], [MI, 2]], [[MI, 1], [MI, 1], [MI, 2]], [[MI, 1], [SOL, 1], [DO, 1.5], [RE, .5], [MI, 4]],
+    [[FA, 1], [FA, 1], [FA, 1.5], [FA, .5]], [[FA, 1], [MI, 1], [MI, 1], [MI, .5], [MI, .5]],
+    [[MI, 1], [RE, 1], [RE, 1], [MI, 1]], [[RE, 2], [SOL, 2]],
+    [[MI, 1], [MI, 1], [MI, 2]], [[MI, 1], [MI, 1], [MI, 2]], [[MI, 1], [SOL, 1], [DO, 1.5], [RE, .5], [MI, 4]],
+    [[FA, 1], [FA, 1], [FA, 1.5], [FA, .5]], [[FA, 1], [MI, 1], [MI, 1], [MI, .5], [MI, .5]],
+    [[SOL, 1], [SOL, 1], [FA, 1], [RE, 1]], [[DO, 4]]
+  ];
+  /* la basse de chaque phrase, deux octaves plus bas : do, do, do, fa, do, sol, sol, do, do, do, fa, do, sol, do */
+  var BASSES = [DO, DO, DO, FA, DO, SOL, SOL, DO, DO, DO, FA, DO, SOL, DO];
+  var rangPhrase = 0, finPhrase = 0;
   window.NoelSon = {
+    phrase: function () {
+      var a = son(); if (!a) return;
+      var t = Math.max(a.currentTime + 0.01, finPhrase);
+      if (t - a.currentTime > 2.5) return;
+      var k = rangPhrase % PHRASES.length, debut = t;
+      celesta(debut, BASSES[k] / 4, 0.05);
+      PHRASES[k].forEach(function (n) { celesta(t, n[0], 0.085); t += n[1] * TEMPS; });
+      if (k === PHRASES.length - 1) { celesta(debut, DO * 1.5, 0.05); celesta(debut + 0.02, DO * 2, 0.045); }
+      finPhrase = t; rangPhrase++;
+    },
     /* la note suivante de la chanson ; la dernière (le do) se pose avec sa quinte et son octave */
     note: function () {
       var a = son(); if (!a) return;
@@ -308,7 +333,7 @@
     parts.push({ x: x, y: y, vx: 0, vy: 0, r: 0, vr: 0, vie: 0, duree: 9e9, s: rnd(3.4, 4.8), fixe: true, eclat: true, c: '#fff3d6', naissance: performance.now() });
     fixes++;
     eclat(x, y, 10);
-    if (window.NoelSon) window.NoelSon.note();
+    if (window.NoelSon) window.NoelSon.phrase();
     if (SAISON.premierGeste) { SAISON.premierGeste(); SAISON.premierGeste = null; }
   }
   function bombe(x, y, n) {
