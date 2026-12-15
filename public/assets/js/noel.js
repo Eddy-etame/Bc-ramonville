@@ -84,6 +84,9 @@ function marquerVu() {
   try { localStorage.setItem(CLE_PANNEAU, String(Date.now())); } catch (e) { /* rien */ }
 }
 
+/* l'échéancier 3x aux vraies dates (noel-saison.js) ; sans lui, la règle écrite */
+const troisFois = () => (window.NoelEcheancier ? window.NoelEcheancier(149).join(", ") : "49,68 € aujourd’hui, puis 49,66 € à 30 et 60 jours");
+
 function panneauHTML() {
   const c = compte();
   const lignes = OFFRES_NOEL.map((o) => `
@@ -104,6 +107,7 @@ function panneauHTML() {
       </div>
       <ul class="noel-pop__offres">${lignes}</ul>
       <p class="noel-pop__inclus">${INCLUS} · <span data-pour-moi="rien ne se prélève ensuite" data-cadeau="son nom sur l’inscription, son badge au comptoir de Ramonville">rien ne se prélève ensuite</span></p>
+      <p class="noel-pop__3x">En 3x par carte, les 6 mois : ${troisFois()}</p>
       <a class="btn btn--noel noel-pop__go" href="${lienNoel("popup", "pour-moi")}"><span>${BOUTON_NOEL}</span></a>
       <p class="noel-pop__pied">Carte bancaire en une fois ou en 3x sans frais · PayPal en une fois, ou en 3x si ton compte est éligible. <a href="/tarifs/">Sans engagement : 36,99 € étudiant, 44,99 € adulte</a></p>
     </div>`;

@@ -322,3 +322,6 @@ html.is-menu-open .br-givre { display: none; }
 html:not([data-noel]) .br-chrono { display: none; }
 @media (prefers-reduced-motion: reduce) { .br-chrono i { animation: none; } }
 .noel-bandeau__jours--chrono { font-variant-numeric: tabular-nums; min-width: 8.2em; text-align: center; }
+
+/* le pop-up écrit le paiement en 3x avec ses vraies dates */
+.noel-pop__3x { font-size: .8rem; line-height: 1.4; opacity: .85; margin: 0; }
