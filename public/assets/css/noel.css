@@ -336,3 +336,7 @@ html:not([data-noel]) .br-chrono { display: none; }
 .br-astuce { width: max-content; font: 600 .66rem/1 var(--f-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: #e3f1ff;
   border: 1px solid rgba(207,230,255,.45); padding: .42rem .7rem; text-align: center; background: rgba(4,10,20,.55);
   clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
+
+/* la plaque de poche se retire quand l'encart de Noël est à l'écran : même geste que devant une grande plaque */
+.flotte.is-noel-vue { opacity: 0; transform: translateY(14px); pointer-events: none; visibility: hidden;
+  transition: opacity .35s, transform .35s cubic-bezier(.2,.7,.3,1), visibility 0s linear .35s; }

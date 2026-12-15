@@ -229,6 +229,18 @@ export function monterNoel({ cadran } = {}) {
     return;
   }
   armerPanneau(cadran);
+  /* une offre à la fois sous les yeux : la plaque de poche s'efface aussi quand
+     l'encart de Noël (accueil, pages qui vendent) est à l'écran */
+  const poche = document.querySelector(".plaque.flotte");
+  const encarts = [...document.querySelectorAll(".noel-hero, .noel-encart")];
+  if (poche && encarts.length && "IntersectionObserver" in window) {
+    const vus = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? vus.add(e.target) : vus.delete(e.target)));
+      poche.classList.toggle("is-noel-vue", vus.size > 0);
+    }, { threshold: 0.15 });
+    encarts.forEach((e) => io.observe(e));
+  }
   /* la nuit du 31 tombe pendant que la page est ouverte : on éteint */
   const reste = FIN - Date.now();
   if (reste < 2 ** 31 - 1) setTimeout(() => {
