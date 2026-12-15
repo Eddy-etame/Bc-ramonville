@@ -295,3 +295,30 @@ html.noel-pop-ouvert { overflow: hidden; }
 .tarif--noel .tarif__items { margin-top: 1.1rem; }
 .tarif--noel .tarif__paiement { margin-top: 1rem; font: 500 .82rem/1.5 var(--f-body); color: rgba(232, 235, 244, .62); }
 .tarif--noel .btn--noel { margin-top: auto; }
+
+/* =====================================================================
+   LA SAISON (15/12) — public/assets/js/noel-saison.js
+   ===================================================================== */
+/* le givre sous la barre : une frise de flocons à huit branches — l'octogone
+   gelé —, qui s'allument l'un après l'autre comme sous un projecteur froid */
+.br-givre { position: absolute; left: 0; right: 0; bottom: -16px; height: 16px; display: flex; justify-content: space-between;
+  padding-inline: max(12px, 2.5vw); pointer-events: none; }
+.br-givre i { width: 14px; height: 14px; opacity: .55;
+  background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20' stroke='%23e3f1ff' stroke-width='1.1' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-9V9M-9 0H9M-6.4-6.4 6.4 6.4M-6.4 6.4 6.4-6.4M0-5-2-7M0-5 2-7M0 5-2 7M0 5 2 7M-5 0-7-2M-5 0-7 2M5 0 7-2M5 0 7 2'/%3E%3C/svg%3E");
+  animation: brGivre 4.4s ease-in-out infinite; animation-delay: calc(var(--i) * .2s); }
+@keyframes brGivre { 0%, 100% { opacity: .35; transform: scale(.9) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(22.5deg); filter: drop-shadow(0 0 4px #cfe6ff); } }
+html.is-menu-open .br-givre { display: none; }
+@media (prefers-reduced-motion: reduce) { .br-givre i { animation: none; opacity: .7; } }
+
+/* le chrono du dernier round, LED de glace */
+.br-chrono { margin: .35rem 0 .15rem; display: inline-flex; align-items: baseline; gap: .1rem; padding: .45rem .7rem .4rem;
+  background: rgba(4,10,20,.85); border: 1px solid rgba(207,230,255,.35); font-variant-numeric: tabular-nums;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
+.br-chrono__l { font: 600 .62rem/1 var(--f-mono, monospace); letter-spacing: .16em; text-transform: uppercase; color: #a9cdf0; margin-right: .55rem; align-self: center; }
+.br-chrono b { font: 700 1.5rem/1 var(--f-display, sans-serif); color: #e3f1ff; text-shadow: 0 0 10px rgba(160,205,255,.75); min-width: 1.25em; text-align: center; }
+.br-chrono small { font: 600 .7rem/1 var(--f-mono, monospace); color: #a9cdf0; margin: 0 .3rem 0 .05rem; text-transform: uppercase; }
+.br-chrono i { font-style: normal; font: 700 1.2rem/1 var(--f-display, sans-serif); color: #a9cdf0; animation: brPoints 1s steps(1) infinite; }
+@keyframes brPoints { 50% { opacity: .25; } }
+html:not([data-noel]) .br-chrono { display: none; }
+@media (prefers-reduced-motion: reduce) { .br-chrono i { animation: none; } }
+.noel-bandeau__jours--chrono { font-variant-numeric: tabular-nums; min-width: 8.2em; text-align: center; }

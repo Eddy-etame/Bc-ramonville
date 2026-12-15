@@ -243,7 +243,9 @@ export function teteNoel() {
   return `<script>(function(){var d=document.documentElement,f=Date.parse(${JSON.stringify(NOEL_FIN)});if(Date.now()>=f){d.setAttribute("data-noel-fini","");return}d.setAttribute("data-noel","");try{var t=+localStorage.getItem("bcr-noel-bandeau");if(t&&Date.now()-t<864e5)d.setAttribute("data-noel-clos","")}catch(e){}
 document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest(".noel-bandeau__x");if(!x)return;d.setAttribute("data-noel-clos","");try{localStorage.setItem("bcr-noel-bandeau",String(Date.now()))}catch(e){}});
 document.addEventListener("DOMContentLoaded",function(){var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("/"),n=Math.round((Date.UTC(2026,11,31)-Date.UTC(+p[2],+p[1]-1,+p[0]))/864e5),c=n<=0?"dernier jour":"J-"+n,l=n<=0?"Dernier jour : l’offre s’arrête ce soir à minuit":"Plus que "+(n+1)+" jours pour en profiter";[].forEach.call(document.querySelectorAll("[data-noel-jours]"),function(el){el.textContent=el.getAttribute("data-noel-jours")==="long"?l:c})})})();</script>
-<link rel="stylesheet" href="/assets/css/noel.css?v=1" />`;
+<script>window.NOEL_SAISON={fin:${JSON.stringify(NOEL_FIN)},matiere:"cristaux",couleurs:["#ffffff","#e3f1ff","#cfe6ff","#f2b24a"],opacite:.75,nombre:innerWidth<760?26:44,z:7990,cadre:function(){var n=document.querySelector(".nav");if(!n||n.querySelector(".br-givre"))return;var g=document.createElement("div");g.className="br-givre";g.setAttribute("aria-hidden","true");var k=innerWidth<760?9:22,h="";for(var i=0;i<k;i++)h+='<i style="--i:'+i+'"></i>';g.innerHTML=h;n.appendChild(g)}};</script>
+<script src="/assets/js/noel-saison.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/css/noel.css?v=2" />`;
 }
 
 export function jsonLdNoel() {
@@ -267,12 +269,12 @@ export function jsonLdNoel() {
 }
 
 export function bandeauNoel() {
-  return `<div class="noel-bandeau" data-noel-seul><a class="noel-bandeau__lien" href="${lienNoel("bandeau")}"><span class="noel-bandeau__etoile" aria-hidden="true">★</span><span class="noel-bandeau__long">Noël sous le ciel de Ramonville · <b>6 mois 149 €</b> au lieu de 250 € · <b>3 mois 99 €</b> au lieu de 150 € · le badge est compris</span><span class="noel-bandeau__court">Noël · <b>149 € les 6 mois</b></span><span class="noel-bandeau__jours" data-noel-jours="court">jusqu’au 31/12</span><span class="noel-bandeau__go" aria-hidden="true">→</span></a><button class="noel-bandeau__x" type="button" aria-label="Fermer le bandeau des offres de Noël"><span aria-hidden="true">✕</span></button></div>`;
+  return `<div class="noel-bandeau" data-noel-seul><a class="noel-bandeau__lien" href="${lienNoel("bandeau")}"><span class="noel-bandeau__etoile" aria-hidden="true">★</span><span class="noel-bandeau__long">Noël sous le ciel de Ramonville · <b>6 mois 149 €</b> au lieu de 250 € · <b>3 mois 99 €</b> au lieu de 150 € · le badge est compris</span><span class="noel-bandeau__court">Noël · <b>149 € les 6 mois</b></span><span class="noel-bandeau__jours noel-bandeau__jours--chrono" data-noel-chrono>jusqu’au 31/12</span><span class="noel-bandeau__go" aria-hidden="true">→</span></a><button class="noel-bandeau__x" type="button" aria-label="Fermer le bandeau des offres de Noël"><span aria-hidden="true">✕</span></button></div>`;
 }
 
 export function accueilNoel() {
   const lignes = OFFRES_NOEL.map((o) => `<li class="noel-hero__offre"><span class="noel-hero__duree">${o.duree}</span>${prixNoel(o)}</li>`).join("");
-  return `<div class="noel-hero" data-noel-seul><p class="noel-hero__k"><span class="noel-hero__etoile" aria-hidden="true">★</span> Offres de Noël <span aria-hidden="true">·</span> <span data-noel-jours="court">jusqu’au 31/12</span></p><ul class="noel-hero__offres">${lignes}</ul><p class="noel-hero__inclus">${INCLUS} · réglé une fois, rien ne se prélève ensuite</p><a class="btn btn--noel noel-hero__go" href="${lienNoel("encart", "accueil")}"><span>${BOUTON_NOEL}</span></a></div>`;
+  return `<div class="noel-hero" data-noel-seul><p class="noel-hero__k"><span class="noel-hero__etoile" aria-hidden="true">★</span> Offres de Noël <span aria-hidden="true">·</span> <span data-noel-jours="court">jusqu’au 31/12</span></p><ul class="noel-hero__offres">${lignes}</ul><p class="br-chrono" data-noel-chrono><span class="br-chrono__l">Dernier round</span><b data-u="j">--</b><small>j</small><b data-u="h">--</b><i>:</i><b data-u="m">--</b><i>:</i><b data-u="s">--</b></p><p class="noel-hero__inclus">${INCLUS} · en 3x par carte : <span data-noel-3x="149">49,68 € puis 2 × 49,66 €</span></p><a class="btn btn--noel noel-hero__go" href="${lienNoel("encart", "accueil")}"><span>${BOUTON_NOEL}</span></a></div>`;
 }
 
 export function encartNoel({ titre, texte, contenu }) {
