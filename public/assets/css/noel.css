@@ -340,3 +340,41 @@ html:not([data-noel]) .br-chrono { display: none; }
 /* la plaque de poche se retire quand l'encart de Noël est à l'écran : même geste que devant une grande plaque */
 .flotte.is-noel-vue { opacity: 0; transform: translateY(14px); pointer-events: none; visibility: hidden;
   transition: opacity .35s, transform .35s cubic-bezier(.2,.7,.3,1), visibility 0s linear .35s; }
+
+/* =====================================================================
+   SAISON SEULE, COULEURS DE LA SAISON (retour d'Eddy, 15/12)
+   Les plaques et le bouton du héros ne tournent plus que sur Noël ;
+   l'encart prend le givre du site (nuit, glace, or), l'économie en tampon.
+   ===================================================================== */
+.noel-eco { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .55rem; margin-top: .4rem; }
+.noel-eco b { font-weight: 800; font-size: 1.02rem; line-height: 1; color: #fff; background: #e8001c; padding: .32rem .55rem .26rem; border-radius: 3px;
+  transform: rotate(-3deg); box-shadow: 0 6px 16px rgba(232,0,28,.4);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
+.noel-eco i { font-style: italic; font-weight: 500; font-size: .86rem; color: #ffd27f; }
+
+/* l'encart du héros : une plaque de givre — nuit profonde, bord de glace, prix en or, taillée en octogone comme la cage */
+html[data-noel] .noel-hero { position: relative; padding: 1.1rem 1.3rem 1.2rem; color: #fff;
+  background: linear-gradient(160deg, rgba(20,44,78,.94), rgba(7,16,32,.96) 60%, rgba(9,22,44,.96));
+  box-shadow: 0 0 0 1px rgba(207,230,255,.55) inset, 0 0 40px rgba(120,190,255,.18), 0 24px 60px rgba(0,0,0,.5);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
+html[data-noel] .noel-hero .noel-prix { color: #ffd27f; font-size: clamp(3rem, 4.4vw, 4.2rem); }
+html[data-noel] .noel-hero__offres { gap: 1.4rem; }
+html[data-noel] .noel-hero__offre { flex: 1 1 0; min-width: 0; }
+
+/* le pop-up */
+.noel-pop .noel-eco b { font-size: 1.25rem; }
+.noel-pop__inclus { font-weight: 700; }
+.noel-pop__inclus::before { content: "✓ "; color: #f2b24a; }
+@media (max-width: 760px) {
+  .noel-eco i { display: none; }
+  .noel-eco b { font-size: .85rem; }
+  html[data-noel] .noel-hero { padding: .8rem .9rem .9rem; }
+  html[data-noel] .noel-hero .noel-prix { font-size: 2.5rem; }
+  .noel-pop .noel-eco b { font-size: .95rem; }
+}
+/* une offre à la fois sous les yeux : dans le héros, la carte de givre porte Noël — le bouton et la légende qui la répétaient s'effacent */
+html[data-noel] .hero__cta .btn--primary, html[data-noel] .hero .offre__detail { display: none !important; }
+/* la plaque de la barre prend l'or de Noël (elle était aux couleurs du site) */
+html[data-noel] .nav__right .nav__cta { background: linear-gradient(135deg, #ffe08f, #f2b24a 55%, #c98a1c); color: #17110a; border-color: rgba(255,224,143,.8);
+  box-shadow: 0 8px 22px rgba(242,178,74,.3); }
+html[data-noel] .nav__right .nav__cta .px, html[data-noel] .nav__right .nav__cta b { color: #17110a; }

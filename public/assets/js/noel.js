@@ -38,12 +38,15 @@ export function lienNoel(support, contenu = "") {
 
 /* Les deux formules, dans l'ordre imposé : six mois, puis trois. */
 export const OFFRES_NOEL = [
-  { cle: "noel-6", duree: "6 mois", prix: 149, barre: 250, eco: "101 € économisés, moins de 25 € par mois" },
-  { cle: "noel-3", duree: "3 mois", prix: 99, barre: 150, eco: "51 € économisés" },
+  { cle: "noel-6", duree: "6 mois", prix: 149, barre: 250, eco: "101 € économisés, moins de 25 € par mois", mois: "moins de 25 € par mois" },
+  { cle: "noel-3", duree: "3 mois", prix: 99, barre: 150, eco: "51 € économisés", mois: "33 € par mois" },
 ];
 
 /** Le prix tel qu'on le voit (149, « € » collé, 250 barré) et tel qu'on
     l'entend : un lecteur d'écran dit « 149 euros au lieu de 250 euros ». */
+/** L'économie qui saute aux yeux (Eddy, 15/12) : tampon rouge, équivalent mensuel en italique. */
+export const ecoNoel = (o) => `<span class="noel-eco" aria-hidden="true"><b>−${o.barre - o.prix} €</b><i>${o.mois}</i></span>`;
+
 export function prixNoel(o) {
   return `<span class="noel-prix"><span class="noel-prix__vu" aria-hidden="true"><b>${o.prix}</b><i>€</i><s>${o.barre} €</s></span><span class="sr-only">${o.prix} euros au lieu de ${o.barre} euros</span></span>`;
 }
@@ -93,11 +96,11 @@ function panneauHTML() {
       <li class="noel-pop__offre">
         <span class="noel-pop__duree">${o.duree}</span>
         ${prixNoel(o)}
-        <span class="noel-pop__eco">${o.eco}</span>
+        ${ecoNoel(o)}
       </li>`).join("");
   return `
     <button class="noel-pop__x" type="button" data-noel-fermer aria-label="Fermer les offres de Noël"><span aria-hidden="true">✕</span></button>
-    <div class="noel-pop__visuel"><img src="/assets/img/noel/ring-sapin-640.webp" srcset="/assets/img/noel/ring-sapin-640.webp 640w, /assets/img/noel/ring-sapin-1200.webp 1200w" sizes="540px" width="640" height="332" alt="" decoding="async" /></div>
+    <div class="noel-pop__visuel"><img src="/assets/img/noel/ring-sapin-640.webp" srcset="/assets/img/noel/ring-sapin-640.webp 640w, /assets/img/noel/ring-sapin-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 640px" width="1200" height="622" alt="" decoding="async" /></div>
     <div class="noel-pop__boite">
       <p class="noel-pop__kicker">Offres de Noël · ${c.court}</p>
       <h2 class="noel-pop__titre" id="noel-pop-titre" data-pour-moi="Six mois sous l’octogone, réglés une fois." data-cadeau="Offre-lui six mois sous l’octogone.">Six mois sous l’octogone, réglés une fois.</h2>
@@ -109,7 +112,7 @@ function panneauHTML() {
       <p class="noel-pop__inclus">${INCLUS} · <span data-pour-moi="rien ne se prélève ensuite" data-cadeau="son nom sur l’inscription, son badge au comptoir de Ramonville">rien ne se prélève ensuite</span></p>
       <p class="noel-pop__3x">En 3x par carte, les 6 mois : ${troisFois()}</p>
       <a class="btn btn--noel noel-pop__go" href="${lienNoel("popup", "pour-moi")}"><span>${BOUTON_NOEL}</span></a>
-      <p class="noel-pop__pied">Carte bancaire en une fois ou en 3x sans frais · PayPal en une fois, ou en 3x si ton compte est éligible. <a href="/tarifs/">Sans engagement : 36,99 € étudiant, 44,99 € adulte</a></p>
+      <p class="noel-pop__pied">Carte bancaire en une fois ou en 3x sans frais · PayPal en une fois, ou en 3x si ton compte est éligible.</p>
     </div>`;
 }
 
@@ -259,7 +262,7 @@ export function teteNoel() {
   return `<script>(function(){var d=document.documentElement,f=Date.parse(${JSON.stringify(NOEL_FIN)});if(Date.now()>=f){d.setAttribute("data-noel-fini","");return}d.setAttribute("data-noel","");try{var t=+localStorage.getItem("bcr-noel-bandeau");if(t&&Date.now()-t<864e5)d.setAttribute("data-noel-clos","")}catch(e){}
 document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest(".noel-bandeau__x");if(!x)return;d.setAttribute("data-noel-clos","");try{localStorage.setItem("bcr-noel-bandeau",String(Date.now()))}catch(e){}});
 document.addEventListener("DOMContentLoaded",function(){var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("/"),n=Math.round((Date.UTC(2026,11,31)-Date.UTC(+p[2],+p[1]-1,+p[0]))/864e5),c=n<=0?"dernier jour":"J-"+n,l=n<=0?"Dernier jour : l’offre s’arrête ce soir à minuit":(n===1?"Demain soir à minuit, c’est terminé":"Plus que "+n+" jours pour en profiter");[].forEach.call(document.querySelectorAll("[data-noel-jours]"),function(el){el.textContent=el.getAttribute("data-noel-jours")==="long"?l:c})})})();</script>
-<script>window.NOEL_SAISON={fin:${JSON.stringify(NOEL_FIN)},matiere:"cristaux",zone:".hero",objet:function(){var o=document.querySelector(".hero__octa");if(!o||o.dataset.neige)return;o.dataset.neige="1";var h=o.closest(".hero");if(h&&!h.querySelector(".br-astuce")){var a=document.createElement("p");a.className="noel-astuce br-astuce";a.setAttribute("aria-hidden","true");a.setAttribute("data-noel-seul","");a.textContent="❄ Secoue l’octogone : il neige dedans";o.parentNode.insertBefore(a,o.nextSibling)}o.addEventListener("pointerdown",function(e){var r=o.getBoundingClientRect();if(window.NoelEclat){window.NoelEclat(r.left+r.width/2,r.top+r.height/2,46,true)}if(window.NoelSon)window.NoelSon.tinte(1760);o.classList.remove("is-secoue");void o.offsetWidth;o.classList.add("is-secoue");var a2=document.querySelector(".br-astuce");if(a2)a2.classList.add("is-vu")})},couleurs:["#ffffff","#e3f1ff","#cfe6ff","#f2b24a"],opacite:.75,nombre:innerWidth<760?26:44,z:7990,cadre:function(){var n=document.querySelector(".nav");if(!n||n.querySelector(".br-givre"))return;var g=document.createElement("div");g.className="br-givre";g.setAttribute("aria-hidden","true");var k=innerWidth<760?9:22,h="";for(var i=0;i<k;i++)h+='<i style="--i:'+i+'"></i>';g.innerHTML=h;n.appendChild(g)}};</script>
+<script>window.NOEL_SAISON={fin:${JSON.stringify(NOEL_FIN)},matiere:"cristaux",vent:true,zone:".hero",objet:function(){var o=document.querySelector(".hero__octa");if(!o||o.dataset.neige)return;o.dataset.neige="1";var h=o.closest(".hero");if(h&&!h.querySelector(".br-astuce")){var a=document.createElement("p");a.className="noel-astuce br-astuce";a.setAttribute("aria-hidden","true");a.setAttribute("data-noel-seul","");a.textContent="❄ Secoue l’octogone : il neige dedans";o.parentNode.insertBefore(a,o.nextSibling)}o.addEventListener("pointerdown",function(e){var r=o.getBoundingClientRect();if(window.NoelEclat){window.NoelEclat(r.left+r.width/2,r.top+r.height/2,46,true)}if(window.NoelSon)window.NoelSon.tinte(1760);o.classList.remove("is-secoue");void o.offsetWidth;o.classList.add("is-secoue");var a2=document.querySelector(".br-astuce");if(a2)a2.classList.add("is-vu")})},couleurs:["#ffffff","#e3f1ff","#cfe6ff","#f2b24a"],opacite:.75,nombre:innerWidth<760?40:72,z:7990,cadre:function(){var n=document.querySelector(".nav");if(!n||n.querySelector(".br-givre"))return;var g=document.createElement("div");g.className="br-givre";g.setAttribute("aria-hidden","true");var k=innerWidth<760?9:22,h="";for(var i=0;i<k;i++)h+='<i style="--i:'+i+'"></i>';g.innerHTML=h;n.appendChild(g)}};</script>
 <script src="/assets/js/noel-saison.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/css/noel.css?v=2" />`;
 }
@@ -289,7 +292,7 @@ export function bandeauNoel() {
 }
 
 export function accueilNoel() {
-  const lignes = OFFRES_NOEL.map((o) => `<li class="noel-hero__offre"><span class="noel-hero__duree">${o.duree}</span>${prixNoel(o)}</li>`).join("");
+  const lignes = OFFRES_NOEL.map((o) => `<li class="noel-hero__offre"><span class="noel-hero__duree">${o.duree}</span>${prixNoel(o)}${ecoNoel(o)}</li>`).join("");
   return `<div class="noel-hero" data-noel-seul><p class="noel-hero__k"><span class="noel-hero__etoile" aria-hidden="true">★</span> Offres de Noël <span aria-hidden="true">·</span> <span data-noel-jours="court">jusqu’au 31/12</span></p><ul class="noel-hero__offres">${lignes}</ul><p class="br-chrono" data-noel-chrono><span class="br-chrono__l">Dernier round</span><b data-u="j">--</b><small>j</small><b data-u="h">--</b><i>:</i><b data-u="m">--</b><i>:</i><b data-u="s">--</b></p><p class="noel-hero__inclus">${INCLUS} · en 3x par carte : <span data-noel-3x="149">49,68 € puis 2 × 49,66 €</span></p><a class="btn btn--noel noel-hero__go" href="${lienNoel("encart", "accueil")}"><span>${BOUTON_NOEL}</span></a></div>`;
 }
 

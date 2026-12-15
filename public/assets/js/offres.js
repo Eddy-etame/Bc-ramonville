@@ -83,7 +83,8 @@ function noeliser(el) {
     return s;
   });
   faces[0].before(...ajout);
-  faces.forEach((f) => { f.classList.remove("is-on"); f.setAttribute("aria-hidden", "true"); });
+  /* Noël seul (Eddy, 15/12) : les faces étudiant / adulte quittent la rotation ; elles reviennent à minuit le 31 (pas de noeliser hors saison) */
+  faces.forEach((f) => f.remove());
   ajout[0].classList.add("is-on");
   ajout[0].setAttribute("aria-hidden", "false");
   const hote = el.closest("a");

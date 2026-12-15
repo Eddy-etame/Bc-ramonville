@@ -101,7 +101,7 @@ function mountNav() {
      à partir de 1160 px). Le tiroir, lui, garde le libellé entier. */
   const links = NAV.filter((n) => n.href !== "/" && n.top !== false).map(
     (n) => `<a href="${n.href}"${n.href === path ? ' aria-current="page"' : ""}>${n.short || n.label}</a>`
-  ).join("") + boutonNav("barre");
+  ).join(""); /* Noël : la plaque de la barre porte déjà l'offre — plus de lien « ★ Noël » en double (barre trop longue, Eddy 15/12) */
   document.getElementById("nav").innerHTML = `
     <nav class="nav" id="site-nav">
       <a class="nav__brand" href="/" aria-label="Boxing Center Ramonville — accueil"${home ? ' aria-current="page"' : ""}>
