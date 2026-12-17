@@ -147,6 +147,9 @@ function nue(href) {
 }
 function resolveActions(keys) {
   const out = [];
+  /* SAISON SEULE (17/12) : hors de la page Tarifs, l'étudiant et l'adulte cèdent leur bouton à Noël jusqu'au 31,
+     qu'ils viennent de l'accueil de l'assistant ou de la réponse du serveur. */
+  if (noelActif() && !/^\/tarifs\/?$/.test(location.pathname)) keys = keys.map((k) => (/^(etudiant|adulte)\b/.test(String(k)) ? "noel" : k));
   for (const k of keys) {
     const [key, ...rest] = String(k).split(":");
     const def = ACTIONS[key.trim()];
