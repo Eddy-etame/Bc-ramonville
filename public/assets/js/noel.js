@@ -310,8 +310,8 @@ export function encartNoel({ titre, texte, contenu }) {
 if (typeof document !== "undefined" && noelActif()) {
   window.NOEL_VITRINE = { fin: NOEL_FIN, source: "mmatoulouse.com", images: "/assets/img/noel/vitrine/", ancre: "a.chatbot, button.chatbot", chat: ".chatbot.is-open, .bc-amorce",
     muet: () => !!(window.NOEL_SAISON && window.NOEL_SAISON.muet && window.NOEL_SAISON.muet()) };
-  if (!document.querySelector('link[href*="noel-vitrine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/noel-vitrine.css?v=1"; document.head.appendChild(l); }
-  if (!document.querySelector('script[src*="noel-vitrine.js"]')) { const s = document.createElement("script"); s.src = "/assets/js/noel-vitrine.js?v=1"; s.defer = true; document.head.appendChild(s); }
+  if (!document.querySelector('link[href*="noel-vitrine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/noel-vitrine.css?v=2"; document.head.appendChild(l); }
+  if (!document.querySelector('script[src*="noel-vitrine.js"]')) { const s = document.createElement("script"); s.src = "/assets/js/noel-vitrine.js?v=2"; s.defer = true; document.head.appendChild(s); }
 }
 /* ===================== SAISON SEULE, PARTOUT (17 décembre) =====================
    Eddy : l'étudiant et l'adulte restent sur /tarifs/ et dans la section des tarifs de l'accueil ;
