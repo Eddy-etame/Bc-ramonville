@@ -232,6 +232,8 @@
   document.addEventListener("visibilitychange", function () { if (document.hidden && ouverte) fermer(); });
   setInterval(tourner, 5200);
   setTimeout(function () { etat(); attente = setTimeout(essayer, PREMIER); }, 800);
+  /* les deux affiches se chargent avant la première vitrine : elle ne s'ouvre jamais sur un cadre vide */
+  setTimeout(function () { OFFRES.forEach(function (o) { var im = new Image(); im.decoding = "async"; im.src = o.img + "-720.webp"; }); }, 2500);
   /* une porte pour le reste du site (et pour la relecture) : ouvrir la vitrine à la demande */
   window.NoelVitrine = { ouvrir: function () { ouvrir(true); }, fermer: function () { fermer(); } };
   /* minuit le 31 : la vitrine et le talon s'en vont d'eux-mêmes */
