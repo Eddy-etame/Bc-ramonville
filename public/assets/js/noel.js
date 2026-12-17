@@ -120,6 +120,8 @@ function ouvrirPanneau(cadran) {
   if (document.querySelector("dialog.noel-pop")) return;
   const d = document.createElement("dialog");
   d.className = "noel-pop";
+  /* la molette appartient au pop-up (17/12) : Lenis la laissait à la page, qui défilait derrière */
+  d.setAttribute("data-lenis-prevent", "");
   d.setAttribute("aria-labelledby", "noel-pop-titre");
   d.setAttribute("aria-modal", "true");
   d.innerHTML = panneauHTML();
@@ -143,6 +145,7 @@ function ouvrirPanneau(cadran) {
   d.querySelector("[data-noel-fermer]").addEventListener("click", fermer);
   d.addEventListener("click", (e) => { if (e.target === d) fermer(); });   /* clic sur le voile */
   d.addEventListener("close", () => {
+    window.BC?.lenis?.start();
     document.documentElement.classList.remove("noel-pop-ouvert");
     cadran?.classList.remove("is-hidden-noel");
     setTimeout(() => d.remove(), 400);
@@ -151,6 +154,7 @@ function ouvrirPanneau(cadran) {
   cadran?.classList.add("is-hidden-noel");
   /* noel-pop-vu : l'assistant ne se présente plus pendant cette visite */
   document.documentElement.classList.add("noel-pop-ouvert", "noel-pop-vu");
+  window.BC?.lenis?.stop();
   d.showModal();
   d.querySelector('[data-pour="pour-moi"]')?.focus();
   marquerVu();
@@ -299,4 +303,13 @@ export function accueilNoel() {
 export function encartNoel({ titre, texte, contenu }) {
   const lignes = OFFRES_NOEL.map((o) => `<li class="noel-encart__offre"><span class="noel-encart__duree">${o.duree}</span>${prixNoel(o)}<span class="noel-encart__eco">${o.eco}</span></li>`).join("");
   return `<aside class="noel-encart" data-noel-seul aria-label="Offres de Noël"><div class="noel-encart__visuel"><img src="/assets/img/noel/ring-sapin-1200.webp" srcset="/assets/img/noel/ring-sapin-640.webp 640w, /assets/img/noel/ring-sapin-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 92vw" width="1200" height="622" alt="Le ring Boxing Center illuminé en sapin de Noël, une étoile au sommet, des gants rouges et un cadeau au pied du poteau." loading="lazy" decoding="async" /></div><div class="noel-encart__corps"><p class="noel-encart__k">Offres de Noël · <span data-noel-jours="long">jusqu’au 31 décembre</span></p><p class="noel-encart__t">${titre}</p><p class="noel-encart__p">${texte}</p><ul class="noel-encart__offres">${lignes}</ul><p class="noel-encart__inclus">${INCLUS} · rien ne se prélève ensuite</p><a class="btn btn--noel noel-encart__go" href="${lienNoel("encart", contenu)}"><span>${BOUTON_NOEL}</span></a></div></aside>`;
+}
+/* LA VITRINE DES DEUX AFFICHES (Eddy, 17/12 au soir : « now applicable to all the websites ») — au-dessus du
+   bouton de l'assistant, le bloc du prix de l'affiche (le talon) grandit en affiche entière, six mois puis trois,
+   et redevient talon ; jamais pendant que l'assistant est ouvert (public/assets/js/noel-vitrine.js). */
+if (typeof document !== "undefined" && noelActif()) {
+  window.NOEL_VITRINE = { fin: NOEL_FIN, source: "mmatoulouse.com", images: "/assets/img/noel/vitrine/", ancre: "a.chatbot, button.chatbot", chat: ".chatbot.is-open, .bc-amorce",
+    muet: () => !!(window.NOEL_SAISON && window.NOEL_SAISON.muet && window.NOEL_SAISON.muet()) };
+  if (!document.querySelector('link[href*="noel-vitrine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/noel-vitrine.css?v=1"; document.head.appendChild(l); }
+  if (!document.querySelector('script[src*="noel-vitrine.js"]')) { const s = document.createElement("script"); s.src = "/assets/js/noel-vitrine.js?v=1"; s.defer = true; document.head.appendChild(s); }
 }
