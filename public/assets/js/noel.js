@@ -313,3 +313,27 @@ if (typeof document !== "undefined" && noelActif()) {
   if (!document.querySelector('link[href*="noel-vitrine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/noel-vitrine.css?v=1"; document.head.appendChild(l); }
   if (!document.querySelector('script[src*="noel-vitrine.js"]')) { const s = document.createElement("script"); s.src = "/assets/js/noel-vitrine.js?v=1"; s.defer = true; document.head.appendChild(s); }
 }
+/* ===================== SAISON SEULE, PARTOUT (17 décembre) =====================
+   Eddy : l'étudiant et l'adulte restent sur /tarifs/ et dans la section des tarifs de l'accueil ;
+   partout ailleurs, la saison seule. scripts/cuire-noel.mjs pose ces morceaux dans les pages construites :
+   les offres courantes restent dans le HTML, marquées [data-hors-noel], cachées jusqu'au 31 à minuit. */
+const nb = (s) => String(s).replace(/(\d) (€|mois\b)/g, "$1\u00a0$2");
+/** Deux plaques de Noël en tête d'un piège : la plaque du site (octogone, rivets), l'or et la nuit de Noël. */
+export function plaquesNoel(page) {
+  return OFFRES_NOEL.map((o) => nb(`<a class="plaque plaque--noel" data-noel-seul href="${lienNoel("piege", page + "-" + o.cle)}" aria-label="Offre de Noël : ${o.duree} à ${o.prix} € au lieu de ${o.barre} €, badge et frais d’inscription inclus, jusqu’au 31 décembre">`
+    + `<span class="plaque__sur">Noël · ${o.duree}</span>`
+    + `<span class="plaque__prix"><b>${o.prix}</b><i>€</i></span>`
+    + `<span class="plaque__barre"><s>${o.barre} €</s> <em>−${o.barre - o.prix} €</em></span>`
+    + `<span class="plaque__note">badge et inscription inclus · réglé une fois</span>`
+    + `<span class="plaque__go">${BOUTON_NOEL} <i aria-hidden="true">→</i></span></a>`)).join("");
+}
+/** Deux cartes de Noël en tête des tarifs d'une discipline. */
+export function cartesDisciplineNoel(page) {
+  return OFFRES_NOEL.map((o) => nb(`<a class="dp-carte dp-carte--lien dp-carte--hot dp-carte--noel" data-noel-seul href="${lienNoel("piege", page + "-" + o.cle)}">`
+    + `<h3>Noël · ${o.duree}</h3><p class="dp-prix"><b>${o.prix}</b><i>€</i> <s>${o.barre} €</s> <em>−${o.barre - o.prix} €</em></p>`
+    + `<p>${INCLUS}, réglé une fois, jusqu’au 31 décembre</p><span class="dp-go">${BOUTON_NOEL} <span aria-hidden="true">→</span></span></a>`)).join("");
+}
+/** La ligne « Pour commencer » de la fiche pratique, pendant Noël. */
+export const POUR_COMMENCER_NOEL = nb(`Offres de Noël, jusqu’au 31/12 : 6 mois 149 € au lieu de 250 € · 3 mois 99 € au lieu de 150 € · badge et frais d’inscription inclus. <a href="/tarifs/">Les offres en détail →</a>`);
+/** Le bouton de Noël d'un bandeau d'appel. */
+export const boutonNoelBande = (page) => `<a class="btn btn--primary btn--noel-or" data-noel-seul data-magnetic href="${lienNoel("cta", page)}"><span>${BOUTON_NOEL}</span></a>`;

@@ -382,3 +382,39 @@ html[data-noel] .nav__right .nav__cta .px, html[data-noel] .nav__right .nav__cta
 .noel-pop { background: radial-gradient(120% 90% at 0% 0%, rgba(140,200,255,.22), transparent 55%), linear-gradient(160deg, #142c4e 0%, #07101f 60%, #0b1830 100%) !important;
   box-shadow: 0 0 0 1px rgba(207,230,255,.55) inset, 0 0 60px rgba(120,190,255,.18), 0 30px 80px rgba(0,0,0,.55); }
 .noel-pop .noel-prix { color: #ffd27f; }
+/* =====================================================================
+   SAISON SEULE, PARTOUT (17/12) — hors de /tarifs/ et de l'accueil,
+   l'étudiant et l'adulte se cachent jusqu'au 31 à minuit ; la plaque de
+   Noël prend la tête des pièges : l'octogone et ses rivets, la nuit et l'or.
+   ===================================================================== */
+html[data-noel] [data-hors-noel] { display: none !important; }
+.plaque.plaque--noel { color: #fff;
+  background: radial-gradient(90% 80% at 50% 0%, rgba(242,178,74,.24), transparent 62%), linear-gradient(160deg, #1a2350 0%, var(--noel-nuit) 70%);
+  box-shadow: 0 0 0 1px rgba(242,178,74,.7) inset, 0 2px 0 rgba(255,226,160,.35) inset, 0 10px 34px rgba(242,178,74,.22), 0 0 78px rgba(242,178,74,.16); }
+.plaque.plaque--noel:hover { box-shadow: 0 0 0 1px rgba(255,226,160,.9) inset, 0 16px 44px rgba(242,178,74,.34), 0 0 120px rgba(242,178,74,.26); }
+.plaque--noel::before { background:
+    radial-gradient(circle 3.5px at 0 0, #f2b24a 0 55%, rgba(255,226,160,.7) 60%, transparent 72%),
+    radial-gradient(circle 3.5px at 100% 0, #f2b24a 0 55%, rgba(255,226,160,.7) 60%, transparent 72%),
+    radial-gradient(circle 3.5px at 0 100%, #f2b24a 0 55%, rgba(255,226,160,.7) 60%, transparent 72%),
+    radial-gradient(circle 3.5px at 100% 100%, #f2b24a 0 55%, rgba(255,226,160,.7) 60%, transparent 72%); background-repeat: no-repeat; }
+.plaque--noel .plaque__sur { color: var(--noel-or); opacity: 1; }
+.plaque--noel .plaque__prix { color: var(--noel-or); }
+.plaque--noel .plaque__barre { font: 600 .9rem/1 var(--f-mono); display: flex; gap: .55rem; align-items: center; margin: .15rem 0 .25rem; }
+.plaque--noel .plaque__barre s { color: rgba(255,255,255,.66); text-decoration-color: var(--noel-rouge); text-decoration-thickness: 2px; }
+.plaque--noel .plaque__barre em { font-style: normal; font-weight: 700; color: #fff; background: var(--noel-rouge); padding: .26rem .45rem; transform: rotate(-4deg); }
+.plaque--noel .plaque__note { color: rgba(255,255,255,.76); }
+.plaque--noel .plaque__go { color: var(--noel-or); }
+.dp-carte.dp-carte--noel { background: linear-gradient(160deg, #1a2350 0%, var(--noel-nuit) 75%); color: #fff; border-color: rgba(242,178,74,.7); }
+.dp-carte--noel h3 { color: var(--noel-or); }
+.dp-carte--noel .dp-prix { color: #fff; }
+.dp-carte--noel .dp-prix s { text-decoration-color: var(--noel-rouge); text-decoration-thickness: 2px; }
+.dp-carte--noel p, .dp-carte--noel small { color: rgba(255,255,255,.8); }
+.dp-carte--noel .dp-go { color: var(--noel-or); }
+.btn.btn--noel-or { background: var(--noel-or); border-color: var(--noel-or); color: var(--noel-nuit); }
+.noel-phrase a { color: var(--noel-or); }
+/* la carte de Noël des disciplines : le prix en or et en grand, le barré au trait rouge, l'économie au tampon */
+.dp-carte--noel .dp-prix { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .1rem .6rem; line-height: .86; margin: .5rem 0 .6rem; }
+.dp-carte--noel .dp-prix b { font: 700 clamp(3rem, 6vw, 4.2rem)/.84 var(--f-display); letter-spacing: -.035em; color: var(--noel-or); }
+.dp-carte--noel .dp-prix i { font: 700 1.4rem/1 var(--f-display); font-style: normal; color: var(--noel-or); align-self: flex-start; margin: .25em 0 0 -.4rem; }
+.dp-carte--noel .dp-prix s { font: 600 1rem/1 var(--f-mono); color: rgba(255,255,255,.66); text-decoration-color: var(--noel-rouge); text-decoration-thickness: 2px; align-self: center; }
+.dp-carte--noel .dp-prix em { font: 700 1.05rem/1 var(--f-mono); font-style: normal; color: #fff; background: var(--noel-rouge); padding: .32rem .5rem; transform: rotate(-4deg); align-self: center; box-shadow: 0 6px 16px rgba(232,0,28,.4); }

@@ -91,6 +91,16 @@ for (const f of await pages(DIST)) {
     if (fin < 0) fautes.push("index.html : ligne de détail du héros introuvable");
     else h = h.slice(0, fin + 4) + N.accueilNoel() + h.slice(fin + 4);
   }
+  /* SAISON SEULE (17/12) : hors de /tarifs/ et de l'accueil, la saison seule (public/assets/js/noel.js) */
+  if (rel !== "index.html" && rel !== "tarifs/index.html") {
+    const page = rel.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\//g, "-") || "page";
+    const courant = /<a (class="(?:plaque|dp-carte[^"]*|btn btn--primary)"[^>]*?href="(?:https:\/\/boutique\.boxingcenter\.fr\/inscription\?product=(?:etudiants-4-semaines|44-99-4-semaines)|\/tarifs\/#tarif-(?:abonnement-etudiant|abonnement-adulte|formules-comptant))[^"]*")/g;
+    h = h.replace(/<div class="plaques"([^>]*)>/g, (m) => m + N.plaquesNoel(page));
+    h = h.replace(/<div class="dp-grille dp-grille--3 dp-tarifs"([^>]*)>/g, (m) => m + N.cartesDisciplineNoel(page));
+    h = h.replace(/<div class="ctaband__cta"([^>]*)>/g, (m) => m + N.boutonNoelBande(page));
+    h = h.replace(courant, (m, a) => `<a data-hors-noel ${a}`);
+    h = h.replace(/<dd>Abonnement étudiant : 36,99[\s\u00a0]€[\s\S]*?<\/dd>/, (m) => m.replace("<dd>", "<dd data-hors-noel>") + `<dd class="noel-phrase" data-noel-seul>${N.POUR_COMMENCER_NOEL}</dd>`);
+  }
   const e = ENCARTS[rel];
   if (e) {
     if (!h.includes(e.avant)) fautes.push(`${rel} : repère de l'encart introuvable`);
