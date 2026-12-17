@@ -230,12 +230,46 @@ export const CARTES_NOEL = [
 export const cartesNoel = () => (noelActif() ? CARTES_NOEL : []);
 
 /** Point d'entrée, appelé par offres.js une fois la plaque de poche posée. */
+const PHRASE_FAQ = `Avant le 31\u00a0décembre à minuit, l’offre de Noël fait mieux\u00a0: <a href="${lienNoel("faq")}" target="_blank" rel="noopener"><strong>149\u00a0€ les six mois</strong></a> au lieu de 250\u00a0€, <a href="${lienNoel("faq")}" target="_blank" rel="noopener"><strong>99\u00a0€ les trois</strong></a> au lieu de 150\u00a0€, badge et inscription compris, en un seul paiement.`;
+/* FAQ (Eddy, 17/12 : « 2. yes ») — dans une réponse qui donne un prix courant (abonnement ou badge), l'offre de Noël passe
+   devant : sa phrase se pose juste avant la phrase du prix (un « Oui. » reste en tête), la réponse reste
+   entière, et la phrase s'efface d'elle-même à minuit le 31 ([data-noel-seul]). Les FAQ que la page
+   écrit après coup (tarifs, contact) sont suivies. */
+function faqNoel() {
+  const PRIX = /(36|44|34)[,.]99/;
+  const poser = () => document.querySelectorAll(".faq details, .dp-faq details, details.faq, .faq > section, .faq__item").forEach((d) => {
+    if (d.querySelector(".noel-faq")) return;
+    const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement && n.parentElement.closest("summary, h3, .faq__q") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const m = PRIX.exec(n.data);
+      if (!m) continue;
+      /* le début de la phrase du prix ; si elle renvoie à la précédente (« Elle ouvre le tarif… »), on remonte
+         d'une phrase : la phrase de Noël ne coupe jamais un pronom de ce qu'il désigne */
+      const bord = (x) => Math.max(x.lastIndexOf(". "), x.lastIndexOf("? "), x.lastIndexOf("! "));
+      let k = bord(n.data.slice(0, m.index));
+      while (k >= 0 && /^(?:(?:Elles?|Ils?|Celle|Celui|Ceux|Cela|Ce)\b|C[’'])/.test(n.data.slice(k + 2))) k = bord(n.data.slice(0, k));
+      const suite = k < 0 ? n : n.splitText(k + 2);
+      const s = document.createElement("span");
+      s.className = "noel-phrase noel-faq";
+      s.setAttribute("data-noel-seul", "");
+      s.innerHTML = PHRASE_FAQ + " ";
+      suite.parentNode.insertBefore(s, suite);
+      break;
+    }
+  });
+  poser();
+  addEventListener("load", poser);
+  document.querySelectorAll(".faq, .dp-faq").forEach((z) => new MutationObserver(poser).observe(z, { childList: true, subtree: true }));
+}
 export function monterNoel({ cadran } = {}) {
   if (!noelActif()) {
     document.documentElement.removeAttribute("data-noel");
     return;
   }
   armerPanneau(cadran);
+  faqNoel();
   /* une offre à la fois sous les yeux : la plaque de poche s'efface aussi quand
      l'encart de Noël (accueil, pages qui vendent) est à l'écran */
   const poche = document.querySelector(".plaque.flotte");
@@ -310,8 +344,8 @@ export function encartNoel({ titre, texte, contenu }) {
 if (typeof document !== "undefined" && noelActif()) {
   window.NOEL_VITRINE = { fin: NOEL_FIN, source: "mmatoulouse.com", images: "/assets/img/noel/vitrine/", ancre: "a.chatbot, button.chatbot", chat: ".chatbot.is-open, .bc-amorce",
     muet: () => !!(window.NOEL_SAISON && window.NOEL_SAISON.muet && window.NOEL_SAISON.muet()) };
-  if (!document.querySelector('link[href*="noel-vitrine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/noel-vitrine.css?v=2"; document.head.appendChild(l); }
-  if (!document.querySelector('script[src*="noel-vitrine.js"]')) { const s = document.createElement("script"); s.src = "/assets/js/noel-vitrine.js?v=2"; s.defer = true; document.head.appendChild(s); }
+  if (!document.querySelector('link[href*="noel-vitrine.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/css/noel-vitrine.css?v=3"; document.head.appendChild(l); }
+  if (!document.querySelector('script[src*="noel-vitrine.js"]')) { const s = document.createElement("script"); s.src = "/assets/js/noel-vitrine.js?v=3"; s.defer = true; document.head.appendChild(s); }
 }
 /* ===================== SAISON SEULE, PARTOUT (17 décembre) =====================
    Eddy : l'étudiant et l'adulte restent sur /tarifs/ et dans la section des tarifs de l'accueil ;
